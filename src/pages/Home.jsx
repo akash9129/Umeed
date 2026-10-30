@@ -504,10 +504,10 @@ export default function Home() {
       </section>
 
       {/* =========================================================================
-          CHAPTER 2: VIBRANT RED SECTION 2 — 3-STEP TRANSPARENCY, 4 GATEWAYS & IMPACT CALCULATOR
-          Completely transformed with rich red accents and high emotional conversion!
+          CHAPTER 2: VIBRANT RED SECTION 2 — 3-STEP TRANSPARENCY & POPULAR CELEBRATION PLANS
+          FEATURED AT TOP STARTING FROM ₹500 (As per Umeed Foundation standard practice!)
           ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-white border-b border-red-100 relative">
+      <section id="celebration-plans" className="py-14 sm:py-20 bg-white border-b border-red-100 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           
           {/* =====================================================================
@@ -541,11 +541,11 @@ export default function Home() {
                   1. Choose an On-Ground Cause
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 font-medium mt-2 leading-relaxed">
-                  Select from 10 verified kits starting at just ₹20 — child education, hot thalis, hospital feeding, or stray animal care.
+                  Select from our popular celebration packages starting at ₹500 or individual seva kits from ₹20.
                 </p>
                 <div className="mt-4 pt-3 border-t border-red-100/60 flex items-center gap-1 text-[11px] font-bold text-red-600">
                   <CheckCircle className="w-3.5 h-3.5" />
-                  <span>Kits starting from ₹20</span>
+                  <span>Plans starting from ₹500</span>
                 </div>
               </div>
 
@@ -593,182 +593,112 @@ export default function Home() {
           </div>
 
           {/* =====================================================================
-              TIER 2: 4 INSTANT GIVING GATEWAY CARDS (RED ACCENTS & LIVE STEPPERS)
+              TIER 2: POPULAR CELEBRATION PACKAGES (STARTING AT ₹500 TO ₹4,500)
+              "Spreading Joy & Hope" - The exact 5 standard packages requested by Umeed!
               ===================================================================== */}
-          <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div>
-                <span className="text-xs uppercase tracking-wider font-extrabold text-red-700 bg-red-100 px-3 py-1 rounded-full">
-                  Quick Giving Gateways
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
-                  Most Urgent Needs in Varanasi Today
-                </h3>
-              </div>
+          <div className="space-y-6 pt-2">
+            <div className="text-center max-w-3xl mx-auto space-y-2">
+              <span className="text-xs uppercase tracking-wider font-extrabold text-red-700 bg-red-100 px-3.5 py-1 rounded-full inline-block">
+                ♥ CELEBRATE WITH US & BRIGHTEN LIVES! ♥
+              </span>
+              <h3 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+                Our Most Popular Celebration Packages
+              </h3>
+              <p className="text-xs sm:text-base text-slate-600 font-medium">
+                Make birthdays, anniversaries & milestones unforgettable with cooked food, cake, and children's video wishes.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
+              {SITE_CONFIG.celebrationPackages.map((cpkg) => (
+                <div 
+                  key={cpkg.id}
+                  className={`bg-white rounded-3xl border-2 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1 relative group ${
+                    cpkg.popular ? 'border-red-500 ring-2 ring-red-500/20' : 'border-slate-200 hover:border-red-400'
+                  }`}
+                >
+                  {/* Top Badge */}
+                  {cpkg.popular && (
+                    <div className="bg-gradient-to-r from-red-600 to-rose-600 text-white text-[11px] font-black uppercase tracking-wider py-1 text-center">
+                      ★ Most Popular Choice ★
+                    </div>
+                  )}
+
+                  <div className="p-5 sm:p-6 space-y-4">
+                    {/* Header */}
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <span className="text-xs font-black text-red-600 block mb-1">
+                          Package #{cpkg.number}
+                        </span>
+                        <h4 className="text-lg sm:text-xl font-black text-slate-900 group-hover:text-red-600 transition-colors">
+                          {cpkg.title}
+                        </h4>
+                      </div>
+                      <div className="text-right flex-shrink-0">
+                        <span className="text-2xl sm:text-3xl font-black text-red-600 block leading-none">
+                          ₹{cpkg.price.toLocaleString('en-IN')}
+                        </span>
+                        <span className="text-[10px] text-slate-400 font-bold block mt-1">
+                          All Included
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-slate-500 font-medium leading-relaxed">
+                      {cpkg.description}
+                    </p>
+
+                    {/* Inclusions List */}
+                    <div className="bg-red-50/50 rounded-2xl p-4 border border-red-100/80 space-y-2">
+                      <span className="text-[11px] font-black uppercase text-red-900 block tracking-wider">
+                        Package Inclusions:
+                      </span>
+                      <ul className="space-y-1.5">
+                        {cpkg.inclusions.map((inc, i) => (
+                          <li key={i} className="flex items-start gap-2 text-xs font-semibold text-slate-700">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-red-600 flex-shrink-0 mt-0.5" />
+                            <span>{inc}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="p-5 sm:p-6 pt-0 border-t border-slate-100 mt-2 space-y-2.5">
+                    <button
+                      onClick={() => openDonateModal(cpkg, cpkg.price)}
+                      className="w-full bg-red-600 hover:bg-red-700 text-white font-black text-xs sm:text-sm py-3.5 rounded-2xl shadow-md shadow-red-600/30 transition-all active:scale-95 flex items-center justify-center gap-2"
+                    >
+                      <Gift className="w-4 h-4 text-white" />
+                      <span>Book {cpkg.title} (₹{cpkg.price.toLocaleString('en-IN')})</span>
+                    </button>
+
+                    <button
+                      onClick={() => addToBasket(cpkg.id, 1)}
+                      className="w-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold text-xs py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5"
+                    >
+                      <ShoppingBag className="w-3.5 h-3.5 text-slate-500" />
+                      <span>Add to Seva Basket</span>
+                    </button>
+                  </div>
+
+                </div>
+              ))}
+            </div>
+
+            {/* Link to other Seva Kits below */}
+            <div className="text-center pt-4">
               <a
                 href="#seva-catalog"
-                className="inline-flex items-center gap-1.5 text-xs font-black text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 px-4 py-2 rounded-xl transition-all"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-black text-slate-700 hover:text-red-600 bg-slate-100 hover:bg-red-50 border border-slate-200 px-6 py-3 rounded-full transition-all"
               >
-                <span>View All 10 Seva Kits</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Looking for Individual Kits (₹20 Dog Food, ₹50 Study Kit, ₹80 Thali)? View Below</span>
+                <ArrowRight className="w-4 h-4 text-red-600" />
               </a>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              
-              {/* Card 1: Education Kit */}
-              <div className="bg-white rounded-3xl p-5 border-2 border-red-100 hover:border-red-500 shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col justify-between group">
-                <div className="space-y-3">
-                  <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 shadow-inner">
-                    <img src="/images/child_education.jpg" alt="Child Education Kit" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <span className="absolute top-2.5 right-2.5 bg-red-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full shadow-md">
-                      ₹50 / child
-                    </span>
-                    <span className="absolute bottom-2 left-2 bg-black/70 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
-                      Varanasi Slums
-                    </span>
-                  </div>
-                  <div>
-                    <h4 className="font-black text-base text-slate-900 group-hover:text-red-600 transition-colors">
-                      Child Education Study Kit
-                    </h4>
-                    <p className="text-xs text-slate-500 font-medium mt-1 leading-relaxed">
-                      3-in-1 notebook, pencils, sharpener, eraser and scale for underprivileged students.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-4 mt-3 border-t border-red-50 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-700">
-                    <span>Sponsor 10 Kits</span>
-                    <span className="text-red-600 font-black">₹500</span>
-                  </div>
-                  <button
-                    onClick={() => openDonateModal(SITE_CONFIG.causePackages[0], 500)}
-                    className="w-full bg-red-600 hover:bg-red-700 text-white font-black text-xs py-2.5 rounded-xl shadow-md shadow-red-600/30 transition-all flex items-center justify-center gap-1.5 active:scale-95"
-                  >
-                    <Heart className="w-3.5 h-3.5 fill-white" />
-                    <span>Sponsor Now (₹500)</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Card 2: Annapurna Thali */}
-              <div className="bg-white rounded-3xl p-5 border-2 border-red-100 hover:border-red-500 shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col justify-between group">
-                <div className="space-y-3">
-                  <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 shadow-inner">
-                    <img src="/images/elderly_meal.jpg" alt="Annapurna Thali" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <span className="absolute top-2.5 right-2.5 bg-red-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full shadow-md">
-                      ₹80 / thali
-                    </span>
-                    <span className="absolute bottom-2 left-2 bg-black/70 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
-                      Hospitals & Ghats
-                    </span>
-                  </div>
-                  <div>
-                    <h4 className="font-black text-base text-slate-900 group-hover:text-red-600 transition-colors">
-                      Annapurna Warm Thali Meal
-                    </h4>
-                    <p className="text-xs text-slate-500 font-medium mt-1 leading-relaxed">
-                      Steaming rice, fresh rotis, nutritious dal, and seasonal sabzi for hospital patients and elders.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-4 mt-3 border-t border-red-50 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-700">
-                    <span>Sponsor 10 Thalis</span>
-                    <span className="text-red-600 font-black">₹800</span>
-                  </div>
-                  <button
-                    onClick={() => openDonateModal(SITE_CONFIG.causePackages[9], 800)}
-                    className="w-full bg-red-600 hover:bg-red-700 text-white font-black text-xs py-2.5 rounded-xl shadow-md shadow-red-600/30 transition-all flex items-center justify-center gap-1.5 active:scale-95"
-                  >
-                    <Heart className="w-3.5 h-3.5 fill-white" />
-                    <span>Sponsor Now (₹800)</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Card 3: Street Dog Feeding */}
-              <div className="bg-white rounded-3xl p-5 border-2 border-red-100 hover:border-red-500 shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col justify-between group">
-                <div className="space-y-3">
-                  <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 shadow-inner">
-                    <img src="/images/dog_food.jpg" alt="Street Dog Feeding" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <span className="absolute top-2.5 right-2.5 bg-red-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full shadow-md">
-                      ₹20 / dog
-                    </span>
-                    <span className="absolute bottom-2 left-2 bg-black/70 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
-                      Assi & Dashashwamedh
-                    </span>
-                  </div>
-                  <div>
-                    <h4 className="font-black text-base text-slate-900 group-hover:text-red-600 transition-colors">
-                      Stray Dog Feeding Drive
-                    </h4>
-                    <p className="text-xs text-slate-500 font-medium mt-1 leading-relaxed">
-                      Nutritious meat/egg-curry rice and clean drinking water for stray dogs across Varanasi streets.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-4 mt-3 border-t border-red-50 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-700">
-                    <span>Feed 25 Dogs</span>
-                    <span className="text-red-600 font-black">₹500</span>
-                  </div>
-                  <button
-                    onClick={() => openDonateModal(SITE_CONFIG.causePackages[2], 500)}
-                    className="w-full bg-red-600 hover:bg-red-700 text-white font-black text-xs py-2.5 rounded-xl shadow-md shadow-red-600/30 transition-all flex items-center justify-center gap-1.5 active:scale-95"
-                  >
-                    <Heart className="w-3.5 h-3.5 fill-white" />
-                    <span>Feed 25 Dogs (₹500)</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Card 4: Restaurant Feast */}
-              <div className="bg-white rounded-3xl p-5 border-2 border-red-200 hover:border-red-600 shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col justify-between group bg-gradient-to-b from-white to-red-50/40">
-                <div className="space-y-3">
-                  <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 shadow-inner">
-                    <img src="/images/restaurant_feast.jpg" alt="Restaurant Feast" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <span className="absolute top-2.5 right-2.5 bg-red-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full shadow-md">
-                      ₹10k / 25 Kids
-                    </span>
-                    <span className="absolute bottom-2 left-2 bg-black/70 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
-                      VIP Birthday Celebration
-                    </span>
-                  </div>
-                  <div>
-                    <h4 className="font-black text-base text-slate-900 group-hover:text-red-600 transition-colors">
-                      Birthday Feast with Kids
-                    </h4>
-                    <p className="text-xs text-slate-500 font-medium mt-1 leading-relaxed">
-                      Restaurant-prepared feast, personalized banner, cake cutting, and full celebration video.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-4 mt-3 border-t border-red-100 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-700">
-                    <span>25 Kids VIP Feast</span>
-                    <span className="text-red-600 font-black">₹10,000</span>
-                  </div>
-                  <button
-                    onClick={() => openDonateModal({
-                      ...SITE_CONFIG.causePackages[7],
-                      unitTitle: "Restaurant Feast — Normal Plan (25 Children)",
-                      unitPrice: 10000
-                    }, 10000)}
-                    className="w-full bg-red-600 hover:bg-red-700 text-white font-black text-xs py-2.5 rounded-xl shadow-md shadow-red-600/30 transition-all flex items-center justify-center gap-1.5 active:scale-95"
-                  >
-                    <Gift className="w-3.5 h-3.5 text-white" />
-                    <span>Book Feast (₹10,000)</span>
-                  </button>
-                </div>
-              </div>
-
-            </div>
           </div>
 
           {/* =====================================================================
@@ -913,7 +843,7 @@ export default function Home() {
       </section>
 
       {/* =========================================================================
-          CHAPTER 3: ALL 10 CORE SEVA KITS (E-COMMERCE PRODUCT STYLE CARDS)
+          CHAPTER 3: INDIVIDUAL SEVA KITS (OTHERS SECTION)
           Exact Pricing, Exact Inclusions, Quantity Steppers, and Instant Sponsor
           ========================================================================= */}
       <section id="seva-catalog" className="py-16 sm:py-20 bg-slate-50">
@@ -921,14 +851,14 @@ export default function Home() {
           
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
-            <span className="inline-block text-xs uppercase tracking-widest font-extrabold text-rose-700 bg-rose-100 px-3.5 py-1 rounded-full">
-              Verified Seva Catalog
+            <span className="inline-block text-xs uppercase tracking-widest font-extrabold text-red-700 bg-red-100 px-3.5 py-1 rounded-full">
+              Individual Seva Kits (Others)
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-              10 Ways to Make an Immediate Difference
+              Individual Cause Sponsorships (From ₹20)
             </h2>
             <p className="text-sm sm:text-base text-slate-600 font-medium">
-              Every kit represents real, verified aid delivered by our team in Varanasi. Select a quantity, sponsor in 1-click, or add to your Seva Basket.
+              Want to support specific causes directly? Sponsor child education kits, stray animal food, warm hospital meals, or medical kits with direct WhatsApp proof.
             </p>
           </div>
 

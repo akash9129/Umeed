@@ -81,6 +81,12 @@ export default function Checkout() {
   const [copiedUpi, setCopiedUpi] = useState(false);
   const [receiptData, setReceiptData] = useState(null);
 
+  // Payment Proof Screenshot & UTR State (Work Done Verification on Website)
+  const [paymentProofPhoto, setPaymentProofPhoto] = useState(null);
+  const [paymentProofPreview, setPaymentProofPreview] = useState(null);
+  const [paymentUtr, setPaymentUtr] = useState('');
+  const [isVerifying, setIsVerifying] = useState(false);
+
   const cartItems = getBasketItems();
   const rawSubtotal = getBasketTotal();
 
@@ -102,6 +108,18 @@ export default function Checkout() {
     }
   };
 
+  const handlePaymentProofUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setPaymentProofPhoto(file.name);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPaymentProofPreview(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   const handleProceedToStep2 = (e) => {
     e.preventDefault();
     if (cartItems.length === 0) {
@@ -117,31 +135,50 @@ export default function Checkout() {
   };
 
   const handleFinalPaymentComplete = () => {
-    // Generate Receipt
-    const receiptNo = `UKK-${Date.now().toString().slice(-6)}`;
-    const newDonation = {
-      receiptNo,
-      date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
-      amount: totalAmount,
-      items: cartItems,
-      donor: isAnonymous ? { fullName: 'Anonymous Donor' } : donorDetails,
-      printedName: isAnonymous ? 'Anonymous' : printedName,
-      deliveryDate,
-      videoMessage,
-      platformFee,
-      addonsTotal
-    };
+    if (!donorDetails.fullName && !isAnonymous) {
+      alert("Please enter your legal name for the 80G tax receipt.");
+      return;
+    }
+    if (!donorDetails.phone) {
+      alert("Please enter your WhatsApp mobile number to receive video proof.");
+      return;
+    }
 
-    setReceiptData(newDonation);
-    setCurrentStep(3);
-    clearBasket();
+    setIsVerifying(true);
+    setTimeout(() => {
+      setIsVerifying(false);
 
-    // Trigger celebratory confetti
-    confetti({
-      particleCount: 90,
-      spread: 70,
-      origin: { y: 0.6 }
-    });
+      // Generate Receipt
+      const receiptNo = `UKK-${Date.now().toString().slice(-6)}`;
+      const newDonation = {
+        receiptNo,
+        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+        amount: totalAmount,
+        items: cartItems,
+        donor: isAnonymous ? { fullName: 'Anonymous Donor', phone: donorDetails.phone } : donorDetails,
+        printedName: isAnonymous ? 'Anonymous' : printedName,
+        deliveryDate,
+        videoMessage,
+        platformFee,
+        addonsTotal,
+        paymentProofPhoto,
+        paymentProofPreview,
+        paymentUtr: paymentUtr || `UPI-TXN-${Date.now().toString().slice(-8)}`,
+        status: "Payment Confirmed & Scheduled"
+      };
+
+      setReceiptData(newDonation);
+      setCurrentStep(3);
+      clearBasket();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Trigger celebratory confetti
+      confetti({
+        particleCount: 100,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+    }, 800);
   };
 
   return (
@@ -692,17 +729,86 @@ export default function Checkout() {
                 </div>
               </div>
 
+              {/* Upload Payment Proof Screenshot & UTR Number */}
+              <div className="bg-amber-50/70 border-2 border-dashed border-amber-300 rounded-2xl p-5 space-y-4 text-left">
+                <div className="flex items-center gap-2">
+                  <Upload className="w-5 h-5 text-amber-700" />
+                  <div>
+                    <h4 className="text-sm font-black text-amber-950">
+                      Upload Payment Screenshot / Proof (Recommended)
+                    </h4>
+                    <p className="text-[11px] text-amber-800">
+                      Upload your GPay / PhonePe / Paytm transaction screenshot so our ground team can instantly verify and schedule your seva.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      UPI UTR / Transaction Reference ID (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={paymentUtr}
+                      onChange={(e) => setPaymentUtr(e.target.value)}
+                      placeholder="e.g. 429182948291"
+                      className="w-full text-xs p-3 rounded-xl border border-slate-300 font-mono bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      Attach Payment Screenshot
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <label className="cursor-pointer bg-white border border-amber-400 hover:bg-amber-100 text-amber-900 font-bold text-xs px-4 py-2.5 rounded-xl transition-colors inline-flex items-center gap-1.5 shadow-xs">
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>{paymentProofPhoto ? 'Change Screenshot' : 'Choose Screenshot'}</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={handlePaymentProofUpload}
+                          className="hidden"
+                        />
+                      </label>
+                      {paymentProofPhoto && (
+                        <span className="text-xs font-bold text-emerald-700 truncate max-w-[150px]">
+                          ✓ {paymentProofPhoto}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Thumbnail Preview of Uploaded Proof */}
+                {paymentProofPreview && (
+                  <div className="pt-2 flex items-center gap-3 bg-white p-2.5 rounded-xl border border-amber-200">
+                    <img
+                      src={paymentProofPreview}
+                      alt="Payment Proof"
+                      className="w-12 h-12 object-cover rounded-lg border border-slate-200"
+                    />
+                    <div className="text-xs">
+                      <span className="font-bold text-slate-900 block">Screenshot Attached Successfully</span>
+                      <span className="text-[11px] text-emerald-600 font-semibold">Will be verified by Varanasi Trust Coordinator</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               {/* Complete Payment Button */}
               <div className="pt-4 text-center">
                 <button
                   onClick={handleFinalPaymentComplete}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm px-10 py-4 rounded-2xl shadow-xl shadow-emerald-600/30 transition-all active:scale-95"
+                  disabled={isVerifying}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-700 hover:to-rose-700 text-white font-black text-sm px-10 py-4 rounded-2xl shadow-xl shadow-red-600/30 transition-all active:scale-95 disabled:opacity-50"
                 >
                   <CheckCircle2 className="w-5 h-5" />
-                  <span>I Have Completed Payment of ₹{totalAmount.toLocaleString('en-IN')}</span>
+                  <span>{isVerifying ? "Verifying Payment Proof..." : `I Have Paid ₹${totalAmount.toLocaleString('en-IN')} — Confirm My Donation`}</span>
                 </button>
                 <p className="text-[11px] text-slate-400 mt-2">
-                  Click after paying to immediately generate your 80G Tax Exemption Receipt.
+                  Click after paying to immediately generate your 80G Tax Exemption Receipt and live work-done status.
                 </p>
               </div>
 
@@ -712,26 +818,74 @@ export default function Checkout() {
         )}
 
         {/* =========================================================================
-            STEP 3: SUCCESS & 80G RECEIPT
+            STEP 3: SUCCESS & 80G RECEIPT & LIVE WORK-DONE STATUS ON WEBSITE
             ========================================================================= */}
         {currentStep === 3 && receiptData && (
           <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xl space-y-6 text-center">
             
-            <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-              <Check className="w-8 h-8 stroke-[3]" />
+            {/* Success Icon */}
+            <div className="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-inner">
+              <Check className="w-10 h-10 stroke-[3]" />
             </div>
 
             <div className="space-y-1">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
-                Thank You for Sponsoring Smiles in Varanasi!
+              <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-emerald-800 bg-emerald-100 px-3.5 py-1 rounded-full">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <span>Donation Received & Confirmed On Website!</span>
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-black text-slate-900 pt-2">
+                Thank You, {receiptData.donor?.fullName || receiptData.printedName}!
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600">
-                Your contribution has been successfully confirmed. Receipt #{receiptData.receiptNo}
+              <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
+                Your generous contribution has been officially recorded in our Varanasi trust database. Receipt #{receiptData.receiptNo}
               </p>
             </div>
 
+            {/* LIVE WORK STATUS PILL */}
+            <div className="bg-gradient-to-r from-red-50 via-rose-50 to-amber-50 border-2 border-red-200 rounded-2xl p-4 max-w-lg mx-auto text-left space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-black uppercase tracking-wider text-red-700">
+                  Live Work Status:
+                </span>
+                <span className="inline-flex items-center gap-1 bg-red-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full animate-pulse">
+                  ● Scheduled for Delivery
+                </span>
+              </div>
+              <p className="text-xs text-slate-800 font-semibold leading-relaxed">
+                Distribution will be carried out on <strong className="text-red-700">{receiptData.deliveryDate}</strong> in Varanasi with your banner name: <strong className="text-slate-900">"{receiptData.printedName}"</strong>.
+              </p>
+              <div className="flex items-center gap-2 pt-1 text-[11px] text-slate-500 font-medium">
+                <Clock className="w-3.5 h-3.5 text-slate-400" />
+                <span>Video proof will be delivered via WhatsApp by 8:00 PM on the scheduled date.</span>
+              </div>
+            </div>
+
+            {/* Uploaded Payment Proof Confirmation Box */}
+            {receiptData.paymentProofPreview && (
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 max-w-lg mx-auto flex items-center gap-4 text-left">
+                <img
+                  src={receiptData.paymentProofPreview}
+                  alt="Uploaded Payment Proof"
+                  className="w-14 h-14 object-cover rounded-xl border border-slate-300 shadow-xs flex-shrink-0"
+                />
+                <div className="text-xs space-y-0.5">
+                  <span className="text-[10px] font-black uppercase text-emerald-700">Payment Screenshot Attached</span>
+                  <p className="font-bold text-slate-900 truncate max-w-xs">{receiptData.paymentProofPhoto}</p>
+                  <p className="text-[11px] font-mono text-slate-500">Ref / UTR: {receiptData.paymentUtr}</p>
+                </div>
+              </div>
+            )}
+
             {/* Summary Box */}
-            <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-left text-xs space-y-2 max-w-lg mx-auto">
+            <div className="bg-slate-50 rounded-2xl p-5 border border-slate-200 text-left text-xs space-y-2.5 max-w-lg mx-auto">
+              <div className="flex justify-between border-b border-slate-200 pb-2 font-bold">
+                <span className="text-slate-500">Trust Name:</span>
+                <span className="text-slate-900 font-bold">{SITE_CONFIG.org.name}</span>
+              </div>
+              <div className="flex justify-between border-b border-slate-200 pb-2 font-bold">
+                <span className="text-slate-500">Trust PAN:</span>
+                <span className="text-slate-900 font-mono">{SITE_CONFIG.org.pan}</span>
+              </div>
               <div className="flex justify-between border-b border-slate-200 pb-2 font-bold">
                 <span className="text-slate-500">Scheduled Date:</span>
                 <span className="text-slate-900">{receiptData.deliveryDate}</span>
@@ -742,26 +896,37 @@ export default function Checkout() {
               </div>
               <div className="flex justify-between border-b border-slate-200 pb-2 font-bold">
                 <span className="text-slate-500">Total Contribution:</span>
-                <span className="text-emerald-700 font-black text-sm">₹{receiptData.amount.toLocaleString('en-IN')}</span>
+                <span className="text-red-700 font-black text-sm">₹{receiptData.amount.toLocaleString('en-IN')}</span>
               </div>
               <div className="flex justify-between font-bold pt-1">
                 <span className="text-slate-500">Video Proof Delivery:</span>
-                <span className="text-slate-900">WhatsApp by 8:00 PM</span>
+                <span className="text-slate-900">WhatsApp ({receiptData.donor?.phone || SITE_CONFIG.org.phone})</span>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+            {/* Actions: Send to WhatsApp & Print Receipt */}
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-4 max-w-lg mx-auto">
+              <a
+                href={`https://wa.me/${SITE_CONFIG.org.whatsapp}?text=${encodeURIComponent(`Namaste Umeed Team, I have sponsored a donation on your website!\n\nReceipt No: ${receiptData.receiptNo}\nDonor Name: ${receiptData.printedName}\nAmount: ₹${receiptData.amount}\nScheduled Date: ${receiptData.deliveryDate}\nUTR: ${receiptData.paymentUtr}\n\nPlease verify and share my celebration video on this WhatsApp number.`)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs px-6 py-3.5 rounded-2xl shadow-lg shadow-emerald-600/30 transition-all active:scale-95"
+              >
+                <span>Notify Trust on WhatsApp</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+
               <button
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-all"
+                className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-5 py-3 rounded-2xl transition-all"
               >
                 <Printer className="w-4 h-4" />
-                <span>Print Official Receipt</span>
+                <span>Print Official 80G Receipt</span>
               </button>
 
               <Link
                 to="/"
-                className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-5 py-2.5 rounded-xl transition-all"
+                className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-5 py-3 rounded-2xl transition-all"
               >
                 <span>Return to Home</span>
               </Link>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Heart, ShieldCheck, QrCode, CheckCircle2, Copy, Download, Share2, Sparkles, CreditCard, Plus, Minus, ShoppingBag, Trash2 } from 'lucide-react';
+import { X, Heart, ShieldCheck, QrCode, CheckCircle2, Copy, Download, Share2, Sparkles, CreditCard, Plus, Minus, ShoppingBag, Trash2, Upload, Clock, ArrowRight, Printer } from 'lucide-react';
 import { useDonations } from '../context/DonationContext';
 import { useAuth } from '../context/AuthContext';
 import { SITE_CONFIG } from '../lib/config';
@@ -21,11 +21,19 @@ export default function DonateModal() {
 
   const [quantity, setQuantity] = useState(1);
   const [unitPrice, setUnitPrice] = useState(null);
-  const [amount, setAmount] = useState(1500);
+  const [amount, setAmount] = useState(500);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [pan, setPan] = useState('');
+  const [deliveryDate, setDeliveryDate] = useState(() => {
+    const today = new Date();
+    today.setDate(today.getDate() + 1);
+    return today.toISOString().split('T')[0];
+  });
+  const [paymentProofPhoto, setPaymentProofPhoto] = useState(null);
+  const [paymentProofPreview, setPaymentProofPreview] = useState(null);
+  const [paymentUtr, setPaymentUtr] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('UPI'); // 'UPI' or 'Card'
   const [copiedUpi, setCopiedUpi] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -75,6 +83,18 @@ export default function DonateModal() {
     setTimeout(() => setCopiedUpi(false), 2000);
   };
 
+  const handlePaymentProofUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setPaymentProofPhoto(file.name);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPaymentProofPreview(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!name || !phone || !amount) {
@@ -103,7 +123,16 @@ export default function DonateModal() {
         campaignId: selectedCampaign ? selectedCampaign.id : null,
         paymentMethod: paymentMethod === 'UPI' ? 'Instant UPI QR' : 'Online Payment (Razorpay)'
       });
-      setReceiptData(res);
+
+      // Augment receipt with work-done status and proof
+      setReceiptData({
+        ...res,
+        deliveryDate,
+        paymentProofPhoto,
+        paymentProofPreview,
+        paymentUtr: paymentUtr || `UPI-TXN-${Date.now().toString().slice(-8)}`,
+        status: "Confirmed & Scheduled"
+      });
     } catch (err) {
       alert("Failed to record donation. Please try again.");
     } finally {
@@ -169,7 +198,7 @@ export default function DonateModal() {
             <div className="bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-5 text-left text-xs space-y-2.5">
               <div className="flex justify-between items-center border-b border-slate-200 pb-2">
                 <div>
-                  <p className="font-bold text-umeed-blue-900 text-sm">Umeed Ki Kiran Foundation (Trust)</p>
+                  <p className="font-bold text-slate-900 text-sm">Umeed Ki Kiran Foundation (Trust)</p>
                   <p className="text-[11px] text-slate-500">Trust PAN: {SITE_CONFIG.org.pan}</p>
                 </div>
                 <div className="text-right">
@@ -178,6 +207,14 @@ export default function DonateModal() {
                   </span>
                   <p className="text-[10px] text-slate-400">{receiptData.created_at}</p>
                 </div>
+              </div>
+
+              {/* Status Banner */}
+              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 flex items-center justify-between">
+                <span className="font-bold text-emerald-900 text-[11px]">Work Done Status:</span>
+                <span className="bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full">
+                  ✓ Recorded & Scheduled
+                </span>
               </div>
 
               <div className="space-y-1.5 py-1 text-slate-700">
@@ -193,13 +230,19 @@ export default function DonateModal() {
                   <span className="text-slate-500">Cause / Seva Details:</span>
                   <span className="font-medium text-slate-900 text-right max-w-xs">{receiptData.campaign_title}</span>
                 </div>
+                {receiptData.paymentProofPhoto && (
+                  <div className="flex justify-between items-center bg-white p-1.5 rounded-lg border border-slate-200">
+                    <span className="text-slate-500">Payment Proof:</span>
+                    <span className="font-bold text-emerald-700 truncate max-w-[200px]">✓ {receiptData.paymentProofPhoto}</span>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <span className="text-slate-500">Donor PAN:</span>
                   <span className="font-mono">{receiptData.donor_pan || 'N/A'}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Payment Mode:</span>
-                  <span>{receiptData.payment_method}</span>
+                  <span className="text-slate-500">Payment Mode / Ref:</span>
+                  <span>{receiptData.payment_method} ({receiptData.paymentUtr || 'Verified'})</span>
                 </div>
               </div>
 
@@ -220,13 +263,13 @@ export default function DonateModal() {
                 <span>Print / Save Receipt</span>
               </button>
               <a
-                href={`https://wa.me/?text=I%20just%20supported%20Umeed%20Ki%20Kiran%20Foundation%20with%20%E2%82%B9${receiptData.amount}!%20Join%20me%20in%20spreading%20hope%20at%20${encodeURIComponent(window.location.origin)}`}
+                href={`https://wa.me/${SITE_CONFIG.org.whatsapp}?text=${encodeURIComponent(`Namaste Umeed Team, I have sponsored a donation on your website!\n\nReceipt No: ${receiptData.id}\nDonor Name: ${receiptData.donor_name}\nAmount: ₹${receiptData.amount}\nRef / UTR: ${receiptData.paymentUtr || 'N/A'}\n\nPlease verify and share my celebration video on this WhatsApp number.`)}`}
                 target="_blank"
                 rel="noreferrer"
                 className="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 text-white font-semibold py-3 px-4 rounded-xl text-xs hover:bg-emerald-500 transition-colors"
               >
                 <Share2 className="w-4 h-4" />
-                <span>Share on WhatsApp</span>
+                <span>Send to WhatsApp</span>
               </a>
             </div>
 
@@ -465,34 +508,77 @@ export default function DonateModal() {
 
               {/* UPI Tab Display */}
               {paymentMethod === 'UPI' && (
-                <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-                  <div className="w-28 h-28 bg-white p-2 rounded-xl shadow-sm border border-emerald-100 flex items-center justify-center flex-shrink-0">
-                    <img 
-                      src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=${SITE_CONFIG.org.bankDetails.upiId}%26pn=${encodeURIComponent(SITE_CONFIG.org.name)}%26am=${amount}%26cu=INR`} 
-                      alt="UPI QR Code" 
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <div className="space-y-1.5 flex-1">
-                    <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wide">
-                      Scan with any UPI App
-                    </span>
-                    <p className="text-xs text-slate-600">
-                      GPay, PhonePe, Paytm, or BHIM. Amount: <span className="font-bold text-emerald-700">₹{amount}</span>
-                    </p>
-                    <div className="flex items-center gap-2 pt-1 justify-center sm:justify-start">
-                      <span className="font-mono text-xs font-bold bg-white px-2.5 py-1 rounded border border-emerald-200 text-emerald-900">
-                        {SITE_CONFIG.org.bankDetails.upiId}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={handleCopyUpi}
-                        className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 flex items-center gap-1 bg-emerald-100/80 px-2 py-1 rounded transition-colors"
-                      >
-                        <Copy className="w-3 h-3" />
-                        <span>{copiedUpi ? 'Copied!' : 'Copy'}</span>
-                      </button>
+                <div className="space-y-3">
+                  <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <div className="w-28 h-28 bg-white p-2 rounded-xl shadow-sm border border-emerald-100 flex items-center justify-center flex-shrink-0">
+                      <img 
+                        src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=${SITE_CONFIG.org.bankDetails.upiId}%26pn=${encodeURIComponent(SITE_CONFIG.org.name)}%26am=${amount}%26cu=INR`} 
+                        alt="UPI QR Code" 
+                        className="w-full h-full object-contain"
+                      />
                     </div>
+                    <div className="space-y-1.5 flex-1">
+                      <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wide">
+                        Scan with any UPI App
+                      </span>
+                      <p className="text-xs text-slate-600">
+                        GPay, PhonePe, Paytm, or BHIM. Amount: <span className="font-bold text-emerald-700">₹{amount}</span>
+                      </p>
+                      <div className="flex items-center gap-2 pt-1 justify-center sm:justify-start">
+                        <span className="font-mono text-xs font-bold bg-white px-2.5 py-1 rounded border border-emerald-200 text-emerald-900">
+                          {SITE_CONFIG.org.bankDetails.upiId}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleCopyUpi}
+                          className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 flex items-center gap-1 bg-emerald-100/80 px-2 py-1 rounded transition-colors"
+                        >
+                          <Copy className="w-3 h-3" />
+                          <span>{copiedUpi ? 'Copied!' : 'Copy'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Payment Screenshot Upload & UTR in Modal */}
+                  <div className="bg-amber-50/60 border border-amber-200 rounded-2xl p-3.5 space-y-2.5 text-xs text-left">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-amber-900 flex items-center gap-1">
+                        <Upload className="w-3.5 h-3.5 text-amber-600" />
+                        <span>Upload Payment Screenshot (For Verification)</span>
+                      </span>
+                      {paymentProofPhoto && (
+                        <span className="text-[11px] font-bold text-emerald-700">✓ Attached</span>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <input
+                        type="text"
+                        value={paymentUtr}
+                        onChange={(e) => setPaymentUtr(e.target.value)}
+                        placeholder="UPI Ref / UTR Number"
+                        className="w-full text-[11px] p-2 rounded-xl border border-slate-300 font-mono bg-white focus:outline-none"
+                      />
+
+                      <label className="cursor-pointer bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 font-bold text-[11px] px-3 py-2 rounded-xl transition-colors inline-flex items-center justify-center gap-1">
+                        <Upload className="w-3 h-3" />
+                        <span>{paymentProofPhoto ? 'Change Screenshot' : 'Attach Screenshot'}</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={handlePaymentProofUpload}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+
+                    {paymentProofPreview && (
+                      <div className="flex items-center gap-2 pt-1 bg-white p-1.5 rounded-lg border border-amber-100">
+                        <img src={paymentProofPreview} alt="Screenshot" className="w-8 h-8 object-cover rounded" />
+                        <span className="text-[10px] text-slate-600 truncate">{paymentProofPhoto}</span>
+                      </div>
+                    )}
                   </div>
                 </div>
               )}

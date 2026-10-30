@@ -28,6 +28,128 @@ export const SITE_CONFIG = {
     youtube: "https://youtube.com/@umeedkikiran",
     twitter: "https://twitter.com/umeedkikiran"
   },
+  // Core Celebration / Birthday / Happiness Packages (Featured at Top from ₹500)
+  celebrationPackages: [
+    {
+      id: "pkg-celebration-basic",
+      number: 1,
+      title: "FOOD PACKETS (BASIC PLAN)",
+      unitTitle: "Food Packets (Basic Plan)",
+      price: 500,
+      unitPrice: 500,
+      packetsCount: 20,
+      tag: "MOST POPULAR • ₹500",
+      headline: "20 Nutritious Food Packets for slum kids with edited video wishes",
+      description: "20 freshly prepared nutritious meal packets distributed to underprivileged children in Varanasi with personalized video wishes and custom banner.",
+      inclusions: [
+        "20 Food Packets",
+        "Nutritious basic meals",
+        "Video wishes from children ♥",
+        "Well-edited celebration video ♥",
+        "Name printed on distribution banner",
+        "Delivered directly on WhatsApp by 8:00 PM"
+      ],
+      badge: "🎉 Popular Starting Plan",
+      imageUrl: "/images/food_packets.jpg",
+      popular: true
+    },
+    {
+      id: "pkg-celebration-cake",
+      number: 2,
+      title: "FOOD AND CAKE",
+      unitTitle: "Food and Cake Celebration",
+      price: 1050,
+      unitPrice: 1050,
+      packetsCount: 20,
+      tag: "BIRTHDAY SPECIAL • ₹1,050",
+      headline: "20 Food Packets + Birthday Cake cutting & video wishes",
+      description: "Celebrate birthdays or special milestones with 20 children enjoying fresh meals, a delicious cake cutting ceremony, and full video wishes.",
+      inclusions: [
+        "20 Food Packets",
+        "Delicious Fresh CAKE",
+        "Personalized Celebration Video",
+        "Warm Wishes from Children ♥",
+        "Name printed on distribution banner",
+        "WhatsApp HD Video by 8:00 PM"
+      ],
+      badge: "🎂 Cake & Meal Combo",
+      imageUrl: "/images/restaurant_feast.jpg",
+      popular: false
+    },
+    {
+      id: "pkg-celebration-mini",
+      number: 3,
+      title: "MINI PARTY",
+      unitTitle: "Mini Party Celebration",
+      price: 1500,
+      unitPrice: 1500,
+      packetsCount: 30,
+      tag: "MINI PARTY • ₹1,500",
+      headline: "30 Food Packets + Cake + Snacks party for children",
+      description: "A joyful mini-party with 30 kids enjoying warm meals, celebratory cake cutting, crispy snacks, and festive songs.",
+      inclusions: [
+        "30 Food Packets",
+        "Celebration CAKE",
+        "Crispy Tasty Snacks",
+        "Personalized Video",
+        "Children's Blessings & Wishes ♥",
+        "Banner with your name/photo"
+      ],
+      badge: "🎈 Mini Party Delight",
+      imageUrl: "/images/children_group.jpg",
+      popular: false
+    },
+    {
+      id: "pkg-celebration-special",
+      number: 4,
+      title: "SPECIAL PARTY",
+      unitTitle: "Special Party Celebration",
+      price: 2500,
+      unitPrice: 2500,
+      packetsCount: 45,
+      tag: "SPECIAL PARTY • ₹2,500",
+      headline: "45 Food Packets + Cake + Snacks + Full Video Wishes",
+      description: "A grander celebration touching 45 young lives with steaming food packets, custom cake, snacks, and heartfelt video blessings.",
+      inclusions: [
+        "45 Food Packets",
+        "Custom CAKE Cutting",
+        "Party Snacks & Munchies",
+        "HD Edited Celebration Video",
+        "Children's Wishes & Clapping ♥",
+        "Personalized Event Banner"
+      ],
+      badge: "✨ Special Party",
+      imageUrl: "/images/tuition_class.jpg",
+      popular: true
+    },
+    {
+      id: "pkg-celebration-grand",
+      number: 5,
+      title: "GRAND PARTY",
+      unitTitle: "Grand Party Celebration",
+      price: 4500,
+      unitPrice: 4500,
+      packetsCount: 70,
+      tag: "VIP GRAND PARTY • ₹4,500",
+      headline: "70 Food Packets + Water + Cake + Snacks + Chocolate + Cold Drink + Banner",
+      description: "The ultimate celebration feast for 70 slum children! Includes everything: fresh food packets, mineral water, birthday cake, snacks, chocolates, chilled cold drinks, and a large custom banner held by the children.",
+      inclusions: [
+        "70 Food Packets",
+        "Clean Mineral Water",
+        "Grand Delicious CAKE",
+        "Tasty Party Snacks",
+        "Chocolates for all children",
+        "Chilled COLD DRINK",
+        "Personalized Large BANNER",
+        "Full HD Celebration Video",
+        "Heartfelt Wishes & Prayers ♥"
+      ],
+      badge: "👑 Grand Celebration Feast",
+      imageUrl: "/images/restaurant_feast.jpg",
+      popular: true
+    }
+  ],
+
   // All 10 Distinct Causes with Dedicated, Non-Repeating Authentic Varanasi Photos
   causePackages: [
     {

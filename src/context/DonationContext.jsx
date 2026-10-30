@@ -112,14 +112,18 @@ export const DonationProvider = ({ children }) => {
 
   const getBasketItems = () => {
     const items = [];
+    const allAvailable = [
+      ...(SITE_CONFIG.celebrationPackages || []),
+      ...(SITE_CONFIG.causePackages || [])
+    ];
     for (const [pkgId, qty] of Object.entries(basket)) {
       if (qty > 0) {
-        const pkg = SITE_CONFIG.causePackages.find(p => p.id === pkgId);
+        const pkg = allAvailable.find(p => p.id === pkgId);
         if (pkg) {
           items.push({
             ...pkg,
             quantity: qty,
-            totalCost: pkg.unitPrice * qty
+            totalCost: (pkg.unitPrice || pkg.price) * qty
           });
         }
       }
