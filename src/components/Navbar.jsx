@@ -14,8 +14,8 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Home', path: '/' },
-    { name: '10 Seva Kits', path: '/causes' },
-    { name: 'Celebrate With Kids', path: '/celebrate', isSpecial: true },
+    { name: 'Celebration Packages (From ₹500)', path: '/celebrate', isSpecial: true },
+    { name: 'Individual Seva Kits (Others)', path: '/causes' },
     { name: 'Our Story', path: '/about' },
     { name: 'Contact', path: '/contact' },
   ];

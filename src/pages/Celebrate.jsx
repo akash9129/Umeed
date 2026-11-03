@@ -36,14 +36,95 @@ export default function Celebrate() {
           </p>
         </div>
 
-        {/* Featured Restaurant Food Distribution Plans */}
+        {/* Featured 5 Core Celebration Plans */}
         <div className="space-y-8">
           <div className="text-center max-w-xl mx-auto space-y-1">
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
-              Restaurant Food Distribution Plans
+            <span className="text-xs font-black uppercase text-red-600 bg-red-50 border border-red-200 px-3.5 py-1 rounded-full">
+              ♥ CELEBRATE WITH US & BRIGHTEN LIVES! ♥
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
+              Our 5 Main Celebration Packages
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 font-medium">
-              Freshly prepared restaurant feast served with dignity, love, and complete video coverage
+              Choose from our signature plans starting from ₹500 with guaranteed video proof sent to WhatsApp by 8:00 PM.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {SITE_CONFIG.celebrationPackages.map((cpkg) => (
+              <div 
+                key={cpkg.id}
+                className={`bg-white rounded-3xl border-2 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-xl relative group ${
+                  cpkg.popular ? 'border-red-500 ring-2 ring-red-500/20' : 'border-slate-200 hover:border-red-400'
+                }`}
+              >
+                {cpkg.popular && (
+                  <div className="bg-gradient-to-r from-red-600 to-rose-600 text-white text-[11px] font-black uppercase tracking-wider py-1.5 text-center">
+                    ★ Most Popular Choice ★
+                  </div>
+                )}
+
+                <div className="p-6 space-y-4">
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <span className="text-xs font-black text-red-600 block mb-0.5">
+                        Package #{cpkg.number}
+                      </span>
+                      <h3 className="text-xl font-black text-slate-900 group-hover:text-red-600 transition-colors">
+                        {cpkg.title}
+                      </h3>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-2xl font-black text-red-600 block leading-none">
+                        ₹{cpkg.price.toLocaleString('en-IN')}
+                      </span>
+                      <span className="text-[10px] text-slate-400 font-bold block mt-1">
+                        All Included
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-slate-600 font-medium leading-relaxed">
+                    {cpkg.description}
+                  </p>
+
+                  <div className="bg-red-50/60 rounded-2xl p-4 border border-red-100 space-y-2">
+                    <span className="text-[11px] font-black uppercase text-red-900 block tracking-wider">
+                      Includes:
+                    </span>
+                    <ul className="space-y-1.5">
+                      {cpkg.inclusions.map((inc, i) => (
+                        <li key={i} className="flex items-start gap-2 text-xs font-bold text-slate-800">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-red-600 flex-shrink-0 mt-0.5" />
+                          <span>{inc}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="p-6 pt-0 border-t border-slate-100 mt-2">
+                  <button
+                    onClick={() => handleBookNow(cpkg.title, cpkg.price, 'Celebration Package')}
+                    className="w-full py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-black text-xs uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2 active:scale-95"
+                  >
+                    <Gift className="w-4 h-4 fill-white" />
+                    <span>Book {cpkg.title} (₹{cpkg.price.toLocaleString('en-IN')})</span>
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Featured Restaurant VIP Plans (Higher Tier) */}
+        <div className="space-y-8 pt-8 border-t border-slate-200">
+          <div className="text-center max-w-xl mx-auto space-y-1">
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+              VIP Large Group Restaurant Feasts
+            </h2>
+            <p className="text-xs text-slate-500 font-medium">
+              For larger gatherings: 25 to 60 children sit-down restaurant meals
             </p>
           </div>
 

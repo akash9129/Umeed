@@ -85,55 +85,55 @@ export default function Home() {
   const heroSlides = [
     {
       id: 1,
-      badge: "शिक्षा का प्रकाश • CHILD EDUCATION",
-      title: "शिक्षा ही उम्मीद की सबसे बड़ी किरण है",
-      highlightTitle: "मात्र ₹50 में बदलें एक बच्चे की दुनिया",
-      subtitle: "वाराणसी की कच्ची बस्तियों में हर बच्चे को कॉपी, पेंसिल, रबर और स्कूल स्टेशनरी किट मिले।",
-      description: "Just ₹50 provides a complete educational stationery kit to a child who dreams of going to school.",
-      image: "/images/child_education.jpg",
-      tag: "₹50 / child",
-      actionText: "Sponsor Education Kit (₹50)",
-      actionPkg: SITE_CONFIG.causePackages[0],
-      statText: "1,200+ Kits Distributed in Varanasi"
+      badge: "🎉 STARTING AT ₹500 • BASIC PLAN",
+      title: "FOOD PACKETS (BASIC PLAN) — 20 MEALS",
+      highlightTitle: "मात्र ₹500 में 20 बच्चों को भरपेट भोजन",
+      subtitle: "20 Food Packets + Nutritious basic meals + Video wishes from children ♥ + Well-edited celebration video ♥",
+      description: "Celebrate with 20 children in Varanasi with steaming nutritious meals, personalized banner, and custom video blessings.",
+      image: "/images/food_packets.jpg",
+      tag: "₹500 • 20 Meals",
+      actionText: "Book Basic Plan (₹500)",
+      actionPkg: SITE_CONFIG.celebrationPackages[0],
+      statText: "20 Children Fed + Video Wishes"
     },
     {
       id: 2,
-      badge: "अन्नपूर्णा थाली • HUNGER RELIEF",
-      title: "काशी की पावन धरती पर कोई भूखा न सोए",
-      highlightTitle: "मात्र ₹80 में एक भरपेट पौष्टिक थाली",
-      subtitle: "अस्पतालों, घाटों और बस्तियों में जरूरतमंद बुजुर्गों व बच्चों को सम्मानपूर्वक भरपेट गर्म भोजन।",
-      description: "Steaming hot meal with rice, rotis, dal, and fresh seasonal sabzi delivered with dignity.",
-      image: "/images/elderly_meal.jpg",
-      tag: "₹80 / thali",
-      actionText: "Sponsor THALI Meal (₹80)",
-      actionPkg: SITE_CONFIG.causePackages[9],
-      statText: "50,000+ Warm Meals Served"
+      badge: "🎂 BIRTHDAY SPECIAL • ₹1,050",
+      title: "FOOD AND CAKE CELEBRATION",
+      highlightTitle: "20 बच्चों के साथ केक कटिंग व भोजन",
+      subtitle: "20 Food Packets + Delicious Fresh CAKE + Video + Wishes from children ♥",
+      description: "Make birthdays unforgettable! Children cut cake in your name, sing birthday songs, and send their warm video blessings directly on WhatsApp.",
+      image: "/images/restaurant_feast.jpg",
+      tag: "₹1,050 • Cake & Food",
+      actionText: "Book Food & Cake (₹1,050)",
+      actionPkg: SITE_CONFIG.celebrationPackages[1],
+      statText: "Cake Cutting + 20 Food Packets"
     },
     {
       id: 3,
-      badge: "विशेष उत्सव भोजन • RESTAURANT FEAST",
-      title: "अपना जन्मदिन या सालगिरह मनाएं 25 से 60 बच्चों के साथ",
-      highlightTitle: "रेस्टोरेंट में तैयार स्वादिष्ट भोजन व केक कटिंग",
-      subtitle: "बच्चों के हाथ में आपके नाम का बैनर और वीडियो आशीर्वाद सीधा आपके व्हाट्सएप पर।",
-      description: "Celebrate milestones with 25 kids (₹10,000) or 60 kids (₹20,000) with personalized video proof.",
-      image: "/images/restaurant_feast.jpg",
-      tag: "₹10,000 / ₹20,000",
-      actionText: "Book Restaurant Feast",
-      actionPkg: SITE_CONFIG.causePackages[7],
-      statText: "100% Guaranteed WhatsApp Video"
+      badge: "🎈 MINI PARTY • ₹1,500",
+      title: "MINI PARTY FOR 30 CHILDREN",
+      highlightTitle: "30 बच्चों के लिए स्वादिष्ट भोजन, केक व स्नैक्स",
+      subtitle: "30 Food Packets + CAKE + Snacks + Video + Wishes ♥",
+      description: "A joyful feast with 30 kids enjoying hot food packets, celebratory cake cutting, crispy snacks, and festive smiles.",
+      image: "/images/children_group.jpg",
+      tag: "₹1,500 • 30 Kids",
+      actionText: "Book Mini Party (₹1,500)",
+      actionPkg: SITE_CONFIG.celebrationPackages[2],
+      statText: "30 Kids + Cake + Snacks"
     },
     {
       id: 4,
-      badge: "जीव दया एवं गौ सेवा • ANIMAL WELFARE",
-      title: "बेज़ुबानों की सेवा ही ईश्वर की सबसे पवित्र पूजा है",
-      highlightTitle: "सड़क के श्वानों को भोजन व गौमाता को हरी घास",
-      subtitle: "सड़क के भूखे कुत्तों को मात्र ₹20 में आहार और पवित्र गौमाता को ₹200 में पौष्टिक चारा।",
-      description: "Daily feeding drive for street dogs and sacred cows across Varanasi with clean water and fresh fodder.",
-      image: "/images/animal_gau_seva.jpg",
-      tag: "₹20 / ₹200",
-      actionText: "Sponsor Animal Feeding (₹20)",
-      actionPkg: SITE_CONFIG.causePackages[2],
-      statText: "Daily Feeding Rounds in Varanasi"
+      badge: "👑 VIP GRAND PARTY • ₹4,500",
+      title: "GRAND PARTY FEAST (70 CHILDREN)",
+      highlightTitle: "70 बच्चों का भव्य उत्सव — भोजन, केक, कोल्डड्रिंक व बैनर",
+      subtitle: "70 Food Packets + Water + CAKE + Snacks + Chocolate + COLD DRINK + BANNER + Video + Wishes ♥",
+      description: "The ultimate celebration feast! 70 children celebrate with food packets, mineral water, large cake, chocolates, snacks, cold drinks, and a custom banner held by the kids.",
+      image: "/images/restaurant_feast.jpg",
+      tag: "₹4,500 • 70 Kids VIP",
+      actionText: "Book Grand Party (₹4,500)",
+      actionPkg: SITE_CONFIG.celebrationPackages[4],
+      statText: "70 Kids + Cold Drink + Banner"
     }
   ];
 
@@ -291,35 +291,39 @@ export default function Home() {
                 </div>
 
                 <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black text-slate-900 leading-[1.14] tracking-tight">
-                  हर जरूरतमंद चेहरे पर लाएँ <br />
+                  UMEED KI KIRAN <br />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-rose-600 to-red-700">
-                    मुस्कान व उम्मीद की किरण
+                    SPREADING JOY & HOPE
                   </span>
                 </h1>
 
                 <p className="text-base sm:text-lg text-slate-600 font-medium leading-relaxed max-w-xl mx-auto lg:mx-0">
-                  Choose from <strong className="text-red-600 font-bold">10 verified on-ground causes</strong> starting at just ₹20. Personalize your donation with your name on the distribution banner and receive direct HD video proof on WhatsApp.
+                  Celebrate your special day with underprivileged children in Varanasi! Choose from our <strong className="text-red-600 font-bold">5 Core Celebration Packages starting at ₹500</strong> with freshly cooked meals, cake cutting, personalized banner, and direct WhatsApp video proof.
                 </p>
               </div>
 
-              {/* 4 Feature Highlights in Red Accent Chips */}
+              {/* 5 Core Package Pills in Red Accent Chips */}
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
-                <span className="inline-flex items-center gap-1.5 bg-white border border-red-200 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-xs">
+                <a href="#celebration-plans" className="inline-flex items-center gap-1.5 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold px-3 py-1.5 rounded-full shadow-xs transition-colors">
                   <CheckCircle2 className="w-3.5 h-3.5 text-red-600" />
-                  <span>₹20 Dog Food</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 bg-white border border-red-200 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-xs">
+                  <span>1. Food Packets (₹500)</span>
+                </a>
+                <a href="#celebration-plans" className="inline-flex items-center gap-1.5 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold px-3 py-1.5 rounded-full shadow-xs transition-colors">
                   <CheckCircle2 className="w-3.5 h-3.5 text-red-600" />
-                  <span>₹50 Education Kit</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 bg-white border border-red-200 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-xs">
+                  <span>2. Food & Cake (₹1,050)</span>
+                </a>
+                <a href="#celebration-plans" className="inline-flex items-center gap-1.5 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold px-3 py-1.5 rounded-full shadow-xs transition-colors">
                   <CheckCircle2 className="w-3.5 h-3.5 text-red-600" />
-                  <span>₹80 Hot Thali Meal</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 bg-white border border-red-200 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-xs">
+                  <span>3. Mini Party (₹1,500)</span>
+                </a>
+                <a href="#celebration-plans" className="inline-flex items-center gap-1.5 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold px-3 py-1.5 rounded-full shadow-xs transition-colors">
                   <CheckCircle2 className="w-3.5 h-3.5 text-red-600" />
-                  <span>50% 80G Tax Exemption</span>
-                </span>
+                  <span>4. Special Party (₹2,500)</span>
+                </a>
+                <a href="#celebration-plans" className="inline-flex items-center gap-1.5 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold px-3 py-1.5 rounded-full shadow-xs transition-colors">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-red-600" />
+                  <span>5. Grand Party (₹4,500)</span>
+                </a>
               </div>
 
               {/* 3 Trust Value Cards */}
@@ -358,20 +362,20 @@ export default function Home() {
               {/* Call to Actions in Vibrant Red */}
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
                 <a
-                  href="#seva-catalog"
+                  href="#celebration-plans"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-700 hover:to-rose-700 text-white font-black text-sm sm:text-base px-8 py-4 rounded-2xl shadow-xl shadow-red-600/30 hover:shadow-2xl hover:shadow-red-600/40 transition-all duration-200 active:scale-95"
                 >
-                  <Heart className="w-5 h-5 fill-white animate-pulse" />
-                  <span>Sponsor A Seva Kit (From ₹20)</span>
+                  <Gift className="w-5 h-5 text-white animate-pulse" />
+                  <span>Choose Celebration Package (From ₹500)</span>
                 </a>
 
-                <Link
-                  to="/celebrate"
+                <a
+                  href="#seva-catalog"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-red-50/60 text-slate-800 border-2 border-red-200 hover:border-red-400 font-bold text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-xs transition-all duration-200"
                 >
-                  <Gift className="w-5 h-5 text-red-600" />
-                  <span>Celebrate Birthday with Kids</span>
-                </Link>
+                  <Heart className="w-5 h-5 text-red-600" />
+                  <span>Individual Causes (From ₹20)</span>
+                </a>
               </div>
 
               {/* Live Donor Social Trust Ribbon */}
@@ -406,7 +410,7 @@ export default function Home() {
                           : 'text-slate-700 hover:text-red-700 hover:bg-white/70'
                       }`}
                     >
-                      {idx === 0 ? '🎒 Study' : idx === 1 ? '🍲 Meals' : idx === 2 ? '🎂 Feast' : '🐾 Animal'}
+                      {idx === 0 ? '🍱 ₹500' : idx === 1 ? '🎂 ₹1,050' : idx === 2 ? '🎈 ₹1,500' : '👑 ₹4,500'}
                     </button>
                   ))}
                 </div>
@@ -593,75 +597,100 @@ export default function Home() {
           </div>
 
           {/* =====================================================================
-              TIER 2: POPULAR CELEBRATION PACKAGES (STARTING AT ₹500 TO ₹4,500)
-              "Spreading Joy & Hope" - The exact 5 standard packages requested by Umeed!
+              TIER 2: THE 5 MAIN CELEBRATION PACKAGES (STARTING AT ₹500 TO ₹4,500)
+              "UMEED KI KIRAN FOUNDATION — SPREADING JOY & HOPE"
               ===================================================================== */}
-          <div className="space-y-6 pt-2">
-            <div className="text-center max-w-3xl mx-auto space-y-2">
-              <span className="text-xs uppercase tracking-wider font-extrabold text-red-700 bg-red-100 px-3.5 py-1 rounded-full inline-block">
+          <div className="space-y-8 pt-2">
+            <div className="text-center max-w-3xl mx-auto space-y-3">
+              <span className="text-xs uppercase tracking-widest font-black text-red-700 bg-red-100 px-4 py-1.5 rounded-full inline-block shadow-xs">
                 ♥ CELEBRATE WITH US & BRIGHTEN LIVES! ♥
               </span>
-              <h3 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-                Our Most Popular Celebration Packages
+              <h3 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
+                5 Main Celebration Packages
               </h3>
-              <p className="text-xs sm:text-base text-slate-600 font-medium">
-                Make birthdays, anniversaries & milestones unforgettable with cooked food, cake, and children's video wishes.
+              <p className="text-sm sm:text-base text-slate-600 font-medium">
+                Our core signature packages starting from <strong className="text-red-600 font-bold">₹500</strong>. Celebrate birthdays, anniversaries, or distribute meals with full video proof on WhatsApp!
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
               {SITE_CONFIG.celebrationPackages.map((cpkg) => (
                 <div 
                   key={cpkg.id}
-                  className={`bg-white rounded-3xl border-2 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1 relative group ${
-                    cpkg.popular ? 'border-red-500 ring-2 ring-red-500/20' : 'border-slate-200 hover:border-red-400'
+                  className={`bg-white rounded-3xl border-2 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-1.5 relative group ${
+                    cpkg.popular ? 'border-red-500 ring-4 ring-red-500/20' : 'border-slate-200 hover:border-red-400'
                   }`}
                 >
-                  {/* Top Badge */}
+                  {/* Top Popular Strip */}
                   {cpkg.popular && (
-                    <div className="bg-gradient-to-r from-red-600 to-rose-600 text-white text-[11px] font-black uppercase tracking-wider py-1 text-center">
-                      ★ Most Popular Choice ★
+                    <div className="bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white text-[11px] font-black uppercase tracking-widest py-1.5 text-center shadow-xs">
+                      ★ MOST POPULAR CELEBRATION ★
                     </div>
                   )}
 
-                  <div className="p-5 sm:p-6 space-y-4">
-                    {/* Header */}
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <span className="text-xs font-black text-red-600 block mb-1">
+                  <div>
+                    {/* Visual Card Image */}
+                    <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                      <img 
+                        src={cpkg.imageUrl} 
+                        alt={cpkg.title} 
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                      
+                      {/* Floating Top Tag */}
+                      <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-md text-slate-900 text-xs font-black px-3 py-1 rounded-full shadow-md">
+                        {cpkg.tag}
+                      </span>
+                      <span className="absolute top-3 right-3 bg-red-600 text-white text-xs font-black px-3 py-1 rounded-full shadow-md">
+                        {cpkg.packetsCount} Meals
+                      </span>
+
+                      {/* Bottom Banner on Image */}
+                      <div className="absolute bottom-3 left-3 right-3 text-white">
+                        <span className="text-[11px] font-bold text-red-300 uppercase block tracking-wider">
                           Package #{cpkg.number}
                         </span>
-                        <h4 className="text-lg sm:text-xl font-black text-slate-900 group-hover:text-red-600 transition-colors">
+                        <h4 className="text-xl font-black text-white leading-tight">
                           {cpkg.title}
                         </h4>
                       </div>
-                      <div className="text-right flex-shrink-0">
-                        <span className="text-2xl sm:text-3xl font-black text-red-600 block leading-none">
-                          ₹{cpkg.price.toLocaleString('en-IN')}
-                        </span>
-                        <span className="text-[10px] text-slate-400 font-bold block mt-1">
-                          All Included
-                        </span>
-                      </div>
                     </div>
 
-                    <p className="text-xs text-slate-500 font-medium leading-relaxed">
-                      {cpkg.description}
-                    </p>
+                    <div className="p-5 sm:p-6 space-y-4">
+                      <div className="flex items-baseline justify-between border-b border-slate-100 pb-3">
+                        <div>
+                          <span className="text-3xl font-black text-red-600 leading-none">
+                            ₹{cpkg.price.toLocaleString('en-IN')}
+                          </span>
+                          <span className="text-xs text-slate-500 font-bold block mt-0.5">
+                            All-Inclusive Package
+                          </span>
+                        </div>
+                        <span className="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+                          Video Proof Included
+                        </span>
+                      </div>
 
-                    {/* Inclusions List */}
-                    <div className="bg-red-50/50 rounded-2xl p-4 border border-red-100/80 space-y-2">
-                      <span className="text-[11px] font-black uppercase text-red-900 block tracking-wider">
-                        Package Inclusions:
-                      </span>
-                      <ul className="space-y-1.5">
-                        {cpkg.inclusions.map((inc, i) => (
-                          <li key={i} className="flex items-start gap-2 text-xs font-semibold text-slate-700">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-red-600 flex-shrink-0 mt-0.5" />
-                            <span>{inc}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      <p className="text-xs text-slate-600 font-medium leading-relaxed">
+                        {cpkg.headline}
+                      </p>
+
+                      {/* Inclusions List */}
+                      <div className="bg-red-50/60 rounded-2xl p-4 border border-red-100 space-y-2">
+                        <span className="text-[11px] font-black uppercase text-red-900 block tracking-wider">
+                          What's Included:
+                        </span>
+                        <ul className="space-y-1.5">
+                          {cpkg.inclusions.map((inc, i) => (
+                            <li key={i} className="flex items-start gap-2 text-xs font-bold text-slate-800">
+                              <CheckCircle2 className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
+                              <span>{inc}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
                   </div>
 
@@ -669,7 +698,7 @@ export default function Home() {
                   <div className="p-5 sm:p-6 pt-0 border-t border-slate-100 mt-2 space-y-2.5">
                     <button
                       onClick={() => openDonateModal(cpkg, cpkg.price)}
-                      className="w-full bg-red-600 hover:bg-red-700 text-white font-black text-xs sm:text-sm py-3.5 rounded-2xl shadow-md shadow-red-600/30 transition-all active:scale-95 flex items-center justify-center gap-2"
+                      className="w-full bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-black text-xs sm:text-sm py-4 rounded-2xl shadow-lg shadow-red-600/30 transition-all active:scale-95 flex items-center justify-center gap-2"
                     >
                       <Gift className="w-4 h-4 text-white" />
                       <span>Book {cpkg.title} (₹{cpkg.price.toLocaleString('en-IN')})</span>
@@ -677,7 +706,7 @@ export default function Home() {
 
                     <button
                       onClick={() => addToBasket(cpkg.id, 1)}
-                      className="w-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold text-xs py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5"
+                      className="w-full bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-200 hover:border-slate-300 font-bold text-xs py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5"
                     >
                       <ShoppingBag className="w-3.5 h-3.5 text-slate-500" />
                       <span>Add to Seva Basket</span>
