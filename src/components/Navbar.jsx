@@ -14,9 +14,9 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Home', path: '/' },
-    { name: 'Celebration Packages (From ₹500)', path: '/celebrate', isSpecial: true },
-    { name: 'Individual Seva Kits (Others)', path: '/causes' },
-    { name: 'Our Story', path: '/about' },
+    { name: 'Celebrate', path: '/celebrate', isSpecial: true },
+    { name: 'Seva Kits', path: '/causes' },
+    { name: 'About', path: '/about' },
     { name: 'Contact', path: '/contact' },
   ];
 
@@ -57,7 +57,7 @@ export default function Navbar() {
 
       {/* Main Navbar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-20 gap-4">
           
           {/* Logo & Brand Name */}
           <Link to="/" className="flex items-center gap-3 group flex-shrink-0">
@@ -71,7 +71,7 @@ export default function Navbar() {
                 className="w-full h-full object-contain"
               />
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col whitespace-nowrap">
               <span className="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-tight group-hover:text-emerald-600 transition-colors">
                 UMEED KI KIRAN
               </span>
@@ -82,20 +82,20 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-8">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navLinks.map((link) => {
               const active = isActive(link.path);
               return (
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`text-sm font-semibold transition-colors relative py-1 flex items-center gap-1.5 ${
+                  className={`text-sm font-semibold transition-colors relative py-1 flex items-center gap-1.5 whitespace-nowrap ${
                     active 
                       ? 'text-emerald-700 font-bold' 
                       : 'text-slate-600 hover:text-emerald-600'
                   } ${link.isSpecial ? 'text-orange-600 hover:text-orange-700' : ''}`}
                 >
-                  {link.isSpecial && <Gift className="w-3.5 h-3.5 text-orange-500" />}
+                  {link.isSpecial && <Gift className="w-3.5 h-3.5 text-orange-500 flex-shrink-0" />}
                   <span>{link.name}</span>
                   {active && (
                     <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600 rounded-full"></span>
@@ -106,7 +106,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right Action Controls */}
-          <div className="hidden sm:flex items-center gap-4">
+          <div className="hidden sm:flex items-center gap-3 flex-shrink-0">
             
             {/* User Login State */}
             {user ? (
@@ -135,7 +135,7 @@ export default function Navbar() {
             ) : (
               <Link
                 to="/login"
-                className="text-xs font-bold text-slate-700 hover:text-emerald-700 px-3.5 py-2 rounded-xl hover:bg-slate-100 transition-colors flex items-center gap-1.5 border border-slate-200"
+                className="text-xs font-bold text-slate-700 hover:text-emerald-700 px-3.5 py-2 rounded-xl hover:bg-slate-100 transition-colors flex items-center gap-1.5 border border-slate-200 whitespace-nowrap"
               >
                 <LogIn className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Login</span>
@@ -145,7 +145,7 @@ export default function Navbar() {
             {/* Giving Cart / Seva Basket Icon */}
             <Link
               to="/checkout"
-              className="relative p-2 text-slate-700 hover:text-emerald-700 hover:bg-slate-100 rounded-full transition-colors"
+              className="relative p-2 text-slate-700 hover:text-emerald-700 hover:bg-slate-100 rounded-full transition-colors flex-shrink-0"
               title="View Seva Cart & Customization"
             >
               <ShoppingBag className="w-5 h-5" />
@@ -159,7 +159,7 @@ export default function Navbar() {
             {/* Donate Button - Vibrant Red as per user request & Ihskas reference */}
             <button
               onClick={() => openDonateModal()}
-              className="inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm px-6 py-2.5 rounded-full shadow-md shadow-rose-600/25 hover:shadow-lg transition-all active:scale-95"
+              className="inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-md shadow-rose-600/25 hover:shadow-lg transition-all active:scale-95 whitespace-nowrap flex-shrink-0"
             >
               <Heart className="w-4 h-4 fill-white text-white" />
               <span>Donate Now</span>
@@ -170,7 +170,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2 lg:hidden">
             <button
               onClick={() => openDonateModal()}
-              className="bg-rose-600 text-white font-bold text-xs px-3.5 py-1.5 rounded-full shadow-xs"
+              className="bg-rose-600 text-white font-bold text-xs px-3.5 py-1.5 rounded-full shadow-xs whitespace-nowrap"
             >
               Donate
             </button>
