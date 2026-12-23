@@ -104,15 +104,15 @@ export default function Causes() {
             ========================================================================= */}
         <div className="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4">
           
-          {/* Category Pills */}
-          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          {/* Single-row Scrollable Category Pills */}
+          <div className="flex items-center gap-2 w-full md:w-auto overflow-x-auto no-scrollbar pb-1">
             {categories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-150 ${
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-150 whitespace-nowrap flex-shrink-0 ${
                   selectedCategory === cat.id
-                    ? 'bg-slate-900 text-white shadow-sm'
+                    ? 'bg-rose-600 text-white shadow-sm'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -164,35 +164,30 @@ export default function Causes() {
                   className="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between overflow-hidden group"
                 >
                   <div>
-                    {/* Image Window */}
-                    <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                    {/* Clean Image Window — ZERO overlapping text/badges */}
+                    <div className="aspect-[16/10] overflow-hidden bg-slate-100">
                       <img 
                         src={pkg.imageUrl} 
-                        alt={pkg.title} 
+                        alt={pkg.unitTitle} 
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         loading="lazy"
                       />
-                      
-                      {/* Top Badges */}
-                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-                        <span className="bg-white/95 backdrop-blur-md text-slate-900 text-xs font-bold px-3 py-1 rounded-full shadow-xs">
-                          {pkg.category}
-                        </span>
-                        
-                        <span className="bg-emerald-600 text-white text-xs font-black px-3.5 py-1 rounded-full shadow-md">
-                          {isFeast ? (restaurantPlan === 'normal' ? '₹10,000 (25 Kids)' : '₹20,000 (60 Kids)') : `₹${pkg.unitPrice} / ${pkg.unitLabel ? pkg.unitLabel.replace('per ', '') : 'unit'}`}
-                        </span>
-                      </div>
                     </div>
 
                     {/* Card Body */}
-                    <div className="p-5 sm:p-6 space-y-4">
+                    <div className="p-5 sm:p-6 space-y-3.5">
                       
-                      <div>
-                        <span className="text-xs font-black text-slate-400 block mb-0.5 uppercase tracking-wider">
-                          Cause #{pkg.number}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">
+                          Cause #{pkg.number} • {pkg.category}
                         </span>
-                        <h3 className="text-lg sm:text-xl font-black text-slate-900 group-hover:text-emerald-700 transition-colors">
+                        <span className="text-xs sm:text-sm font-black text-rose-600 bg-rose-50 border border-rose-100 px-2.5 py-0.5 rounded-full">
+                          {isFeast ? (restaurantPlan === 'normal' ? '₹10,000' : '₹20,000') : `₹${pkg.unitPrice}/${pkg.unitLabel ? pkg.unitLabel.replace('per ', '') : 'unit'}`}
+                        </span>
+                      </div>
+
+                      <div>
+                        <h3 className="text-lg sm:text-xl font-black text-slate-900 group-hover:text-rose-600 transition-colors">
                           {pkg.unitTitle}
                         </h3>
                         <p className="text-xs text-slate-500 font-medium mt-1 leading-relaxed">

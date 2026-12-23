@@ -31,14 +31,14 @@ export default function Login() {
           {user.role === 'admin' ? (
             <Link
               to="/admin"
-              className="py-3 px-4 bg-umeed-blue-900 text-white font-bold text-xs rounded-xl shadow hover:bg-slate-800"
+              className="py-3 px-4 bg-rose-600 text-white font-bold text-xs rounded-xl shadow hover:bg-rose-700"
             >
               Go to Admin Dashboard
             </Link>
           ) : (
             <Link
               to="/profile"
-              className="py-3 px-4 bg-umeed-blue-900 text-white font-bold text-xs rounded-xl shadow hover:bg-slate-800"
+              className="py-3 px-4 bg-rose-600 text-white font-bold text-xs rounded-xl shadow hover:bg-rose-700"
             >
               Go to My Profile & Receipts
             </Link>

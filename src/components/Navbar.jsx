@@ -28,24 +28,25 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
       
-      {/* Top Announcement Bar */}
-      <div className="bg-slate-900 text-slate-300 text-xs py-2 px-4">
-        <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span className="font-medium text-slate-200">
-              उम्मीद की किरण फाउंडेशन • PAN: <strong className="text-white font-mono">{SITE_CONFIG.org.pan}</strong> • Kamachha, Varanasi
+      {/* Top Announcement Bar - Compact 1-line on mobile & desktop */}
+      <div className="bg-slate-900 text-slate-300 text-[11px] sm:text-xs py-1.5 px-3 sm:px-4">
+        <div className="max-w-7xl mx-auto flex justify-between items-center gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"></span>
+            <span className="font-medium text-slate-200 truncate">
+              उम्मीद की किरण <span className="hidden sm:inline">फाउंडेशन</span> • PAN: <strong className="text-white font-mono">{SITE_CONFIG.org.pan}</strong>
+              <span className="hidden md:inline"> • Kamachha, Varanasi</span>
             </span>
           </div>
-          <div className="flex items-center gap-4 text-slate-300">
+          <div className="flex items-center gap-3 text-slate-300 flex-shrink-0">
             <a 
               href={`https://wa.me/${SITE_CONFIG.org.whatsapp}?text=Namaste%20Umeed%20Foundation`} 
               target="_blank" 
               rel="noreferrer"
-              className="flex items-center gap-1.5 hover:text-emerald-400 transition-colors"
+              className="flex items-center gap-1 hover:text-emerald-400 transition-colors whitespace-nowrap"
             >
-              <Phone className="w-3.5 h-3.5 text-emerald-400" />
-              <span>WhatsApp: {SITE_CONFIG.org.phone}</span>
+              <Phone className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400" />
+              <span>{SITE_CONFIG.org.phone}</span>
             </a>
             <span className="hidden md:inline text-slate-600">|</span>
             <span className="hidden md:inline text-[11px] bg-emerald-950 text-emerald-400 border border-emerald-800 font-semibold px-2 py-0.5 rounded">
@@ -57,13 +58,12 @@ export default function Navbar() {
 
       {/* Main Navbar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 gap-4">
+        <div className="flex items-center justify-between h-16 sm:h-20 gap-3">
           
           {/* Logo & Brand Name */}
-          <Link to="/" className="flex items-center gap-3 group flex-shrink-0">
+          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group flex-shrink-0">
             <div 
-              className="w-12 h-12 rounded-full overflow-hidden border-2 border-emerald-500 shadow-sm bg-white flex-shrink-0 group-hover:scale-105 transition-transform"
-              style={{ width: '48px', height: '48px' }}
+              className="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-emerald-500 shadow-sm bg-white flex-shrink-0 group-hover:scale-105 transition-transform"
             >
               <img 
                 src="/logo.jpg" 
@@ -72,10 +72,10 @@ export default function Navbar() {
               />
             </div>
             <div className="flex flex-col whitespace-nowrap">
-              <span className="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-tight group-hover:text-emerald-600 transition-colors">
+              <span className="text-sm sm:text-lg font-black text-slate-900 tracking-tight leading-tight group-hover:text-emerald-600 transition-colors">
                 UMEED KI KIRAN
               </span>
-              <span className="text-[10px] font-black tracking-widest text-emerald-700 uppercase leading-none mt-0.5">
+              <span className="text-[9px] sm:text-[10px] font-black tracking-widest text-emerald-700 uppercase leading-none mt-0.5">
                 FOUNDATION (TRUST)
               </span>
             </div>
@@ -91,14 +91,14 @@ export default function Navbar() {
                   to={link.path}
                   className={`text-sm font-semibold transition-colors relative py-1 flex items-center gap-1.5 whitespace-nowrap ${
                     active 
-                      ? 'text-emerald-700 font-bold' 
-                      : 'text-slate-600 hover:text-emerald-600'
-                  } ${link.isSpecial ? 'text-orange-600 hover:text-orange-700' : ''}`}
+                      ? 'text-rose-600 font-bold' 
+                      : 'text-slate-600 hover:text-rose-600'
+                  } ${link.isSpecial ? 'text-rose-600 hover:text-rose-700' : ''}`}
                 >
-                  {link.isSpecial && <Gift className="w-3.5 h-3.5 text-orange-500 flex-shrink-0" />}
+                  {link.isSpecial && <Gift className="w-3.5 h-3.5 text-rose-500 flex-shrink-0" />}
                   <span>{link.name}</span>
                   {active && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600 rounded-full"></span>
+                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-rose-600 rounded-full"></span>
                   )}
                 </Link>
               );
@@ -135,9 +135,9 @@ export default function Navbar() {
             ) : (
               <Link
                 to="/login"
-                className="text-xs font-bold text-slate-700 hover:text-emerald-700 px-3.5 py-2 rounded-xl hover:bg-slate-100 transition-colors flex items-center gap-1.5 border border-slate-200 whitespace-nowrap"
+                className="text-xs font-bold text-slate-700 hover:text-rose-600 px-3.5 py-2 rounded-xl hover:bg-slate-100 transition-colors flex items-center gap-1.5 border border-slate-200 whitespace-nowrap"
               >
-                <LogIn className="w-3.5 h-3.5 text-emerald-600" />
+                <LogIn className="w-3.5 h-3.5 text-rose-600" />
                 <span>Login</span>
               </Link>
             )}
@@ -145,18 +145,18 @@ export default function Navbar() {
             {/* Giving Cart / Seva Basket Icon */}
             <Link
               to="/checkout"
-              className="relative p-2 text-slate-700 hover:text-emerald-700 hover:bg-slate-100 rounded-full transition-colors flex-shrink-0"
+              className="relative p-2 text-slate-700 hover:text-rose-600 hover:bg-slate-100 rounded-full transition-colors flex-shrink-0"
               title="View Seva Cart & Customization"
             >
               <ShoppingBag className="w-5 h-5" />
               {basketCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center border-2 border-white shadow-xs">
+                <span className="absolute -top-1 -right-1 bg-rose-600 text-white text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center border-2 border-white shadow-xs">
                   {basketCount}
                 </span>
               )}
             </Link>
 
-            {/* Donate Button - Vibrant Red as per user request & Ihskas reference */}
+            {/* Donate Button */}
             <button
               onClick={() => openDonateModal()}
               className="inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-md shadow-rose-600/25 hover:shadow-lg transition-all active:scale-95 whitespace-nowrap flex-shrink-0"
@@ -168,6 +168,18 @@ export default function Navbar() {
 
           {/* Mobile menu trigger */}
           <div className="flex items-center gap-2 lg:hidden">
+            <Link
+              to="/checkout"
+              className="relative p-1.5 text-slate-700 hover:text-rose-600"
+              aria-label="Seva Cart"
+            >
+              <ShoppingBag className="w-5 h-5" />
+              {basketCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 bg-rose-600 text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-white">
+                  {basketCount}
+                </span>
+              )}
+            </Link>
             <button
               onClick={() => openDonateModal()}
               className="bg-rose-600 text-white font-bold text-xs px-3.5 py-1.5 rounded-full shadow-xs whitespace-nowrap"
@@ -176,7 +188,7 @@ export default function Navbar() {
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-700 hover:bg-slate-100"
+              className="p-1.5 rounded-lg text-slate-700 hover:bg-slate-100"
               aria-label="Toggle Navigation"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

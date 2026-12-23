@@ -56,7 +56,7 @@ export default function AuthModal() {
       <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* Header */}
-        <div className="bg-gradient-to-r from-umeed-blue-900 to-blue-900 text-white p-6 relative">
+        <div className="bg-gradient-to-r from-slate-900 to-rose-950 text-white p-6 relative">
           <button
             onClick={() => setIsAuthModalOpen(false)}
             className="absolute top-4 right-4 text-slate-300 hover:text-white p-1 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
@@ -65,12 +65,12 @@ export default function AuthModal() {
           </button>
           
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-umeed-gold-400 bg-white p-0.5 flex-shrink-0">
+            <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-amber-400 bg-white p-0.5 flex-shrink-0">
               <img src="/logo.jpg" alt="Logo" className="w-full h-full object-contain rounded-full" />
             </div>
             <div>
               <h2 className="text-lg font-bold">Welcome to Umeed</h2>
-              <p className="text-xs text-umeed-gold-300">Sign in to track donations & download 80G tax receipts</p>
+              <p className="text-xs text-amber-300">Sign in to track donations & download 80G tax receipts</p>
             </div>
           </div>
         </div>
@@ -156,7 +156,7 @@ export default function AuthModal() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl bg-umeed-blue-900 hover:bg-umeed-blue-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow"
+              className="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow"
             >
               {mode === 'login' ? 'Sign In to Account' : 'Create Free Account'}
             </button>

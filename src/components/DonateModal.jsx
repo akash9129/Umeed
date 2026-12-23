@@ -150,7 +150,7 @@ export default function DonateModal() {
       <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-8 animate-in fade-in zoom-in-95 duration-200">
         
         {/* Top Header */}
-        <div className="bg-gradient-to-r from-umeed-blue-900 via-blue-900 to-umeed-blue-800 text-white p-6 relative">
+        <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-rose-950 text-white p-6 relative">
           <button
             onClick={handleClose}
             className="absolute top-5 right-5 text-slate-300 hover:text-white p-1 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
@@ -159,11 +159,11 @@ export default function DonateModal() {
           </button>
           
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-umeed-gold-400 bg-white p-0.5 flex-shrink-0">
+            <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-amber-400 bg-white p-0.5 flex-shrink-0">
               <img src="/logo.jpg" alt="Logo" className="w-full h-full object-contain rounded-full" />
             </div>
             <div>
-              <span className="text-[11px] uppercase font-extrabold tracking-wider text-umeed-gold-400 block">
+              <span className="text-[11px] uppercase font-extrabold tracking-wider text-amber-400 block">
                 Umeed Ki Kiran Foundation • PAN: {SITE_CONFIG.org.pan}
               </span>
               <h2 className="text-base sm:text-lg font-bold leading-snug">
@@ -288,8 +288,8 @@ export default function DonateModal() {
             {basketCheckoutMode ? (
               <div className="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-3">
                 <div className="flex items-center justify-between border-b border-amber-200 pb-2">
-                  <span className="text-xs font-bold text-umeed-blue-900 uppercase flex items-center gap-1.5">
-                    <ShoppingBag className="w-4 h-4 text-umeed-gold-600" /> Selected Seva Items
+                  <span className="text-xs font-bold text-slate-900 uppercase flex items-center gap-1.5">
+                    <ShoppingBag className="w-4 h-4 text-amber-600" /> Selected Seva Items
                   </span>
                   <span className="text-xs font-bold text-emerald-800">
                     Total: ₹{basketTotal.toLocaleString('en-IN')}
@@ -338,7 +338,7 @@ export default function DonateModal() {
                     <span className="text-[11px] font-bold text-amber-800 uppercase tracking-wide">
                       Unit Price: ₹{unitPrice} {selectedCampaign?.unitLabel || 'each'}
                     </span>
-                    <p className="text-sm font-bold text-umeed-blue-900">
+                    <p className="text-sm font-bold text-slate-900">
                       Select Quantity of {selectedCampaign?.unitTitle || 'Units'}:
                     </p>
                   </div>
@@ -383,7 +383,7 @@ export default function DonateModal() {
                         onClick={() => handleQtyChange(presetQty)}
                         className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                           quantity === presetQty
-                            ? 'bg-umeed-blue-900 text-white'
+                            ? 'bg-rose-600 text-white'
                             : 'bg-white border border-amber-300 text-amber-900 hover:bg-amber-100'
                         }`}
                       >
@@ -412,11 +412,11 @@ export default function DonateModal() {
                       onClick={() => setAmount(p.val)}
                       className={`py-3 px-2 rounded-xl text-center border-2 transition-all ${
                         amount === p.val
-                          ? 'border-umeed-gold-500 bg-amber-50 shadow-sm'
+                          ? 'border-rose-500 bg-rose-50 shadow-sm'
                           : 'border-slate-200 hover:border-slate-300 bg-white text-slate-700'
                       }`}
                     >
-                      <span className="block text-base font-extrabold text-umeed-blue-900">{p.label}</span>
+                      <span className="block text-base font-extrabold text-slate-900">{p.label}</span>
                       <span className="block text-[10px] text-slate-500">{p.desc}</span>
                     </button>
                   ))}
@@ -498,10 +498,10 @@ export default function DonateModal() {
                   type="button"
                   onClick={() => setPaymentMethod('Card')}
                   className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-2 ${
-                    paymentMethod === 'Card' ? 'bg-white shadow text-umeed-blue-900' : 'text-slate-600'
+                    paymentMethod === 'Card' ? 'bg-white shadow text-slate-900' : 'text-slate-600'
                   }`}
                 >
-                  <CreditCard className="w-4 h-4 text-umeed-blue-700" />
+                  <CreditCard className="w-4 h-4 text-slate-700" />
                   <span>Card / NetBanking</span>
                 </button>
               </div>
@@ -599,7 +599,7 @@ export default function DonateModal() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-umeed-gold-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-base shadow-lg hover:shadow-xl active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full py-4 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-700 hover:to-rose-700 text-white font-bold text-base shadow-lg shadow-red-600/25 hover:shadow-xl active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
             >
               <Heart className="w-5 h-5 fill-white" />
               <span>{isSubmitting ? 'Processing Contribution...' : `Confirm & Donate ₹${Number(amount || 0).toLocaleString('en-IN')}`}</span>

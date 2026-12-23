@@ -20,7 +20,7 @@ export default function Profile() {
         </p>
         <button
           onClick={() => setIsAuthModalOpen(true)}
-          className="px-6 py-2.5 bg-umeed-blue-900 text-white font-bold text-xs rounded-xl shadow"
+          className="px-6 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow"
         >
           Sign In Now
         </button>
@@ -92,13 +92,13 @@ export default function Profile() {
 
         <div className="bg-white p-6 rounded-2xl shadow-soft border border-slate-100">
           <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Tax Exemption Status</span>
-          <p className="text-2xl font-extrabold text-umeed-blue-900 mt-1">100% Valid</p>
+          <p className="text-2xl font-extrabold text-slate-900 mt-1">100% Valid</p>
           <span className="text-[11px] text-slate-500 mt-1 block">PAN: AABTU5801C (Registered)</span>
         </div>
 
         <div className="bg-white p-6 rounded-2xl shadow-soft border border-slate-100">
           <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Lives Touched</span>
-          <p className="text-2xl font-extrabold text-umeed-gold-600 mt-1">{Math.max(15, userDonations.length * 12)}+</p>
+          <p className="text-2xl font-extrabold text-amber-600 mt-1">{Math.max(15, userDonations.length * 12)}+</p>
           <span className="text-[11px] text-slate-500 mt-1 block">In Varanasi & Rural UP</span>
         </div>
       </div>
@@ -116,7 +116,7 @@ export default function Profile() {
           <div className="p-12 text-center text-slate-500 text-xs">
             <Heart className="w-10 h-10 text-slate-300 mx-auto mb-2" />
             <p>You haven't made any donations under this account yet.</p>
-            <Link to="/causes" className="text-umeed-gold-600 font-bold underline mt-2 inline-block">
+            <Link to="/causes" className="text-rose-600 font-bold underline mt-2 inline-block">
               Explore Active Causes
             </Link>
           </div>

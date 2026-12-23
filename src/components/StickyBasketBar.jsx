@@ -20,7 +20,7 @@ export default function StickyBasketBar() {
           {/* Left: Summary */}
           <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
             <div className="relative">
-              <div className="w-10 h-10 rounded-full bg-umeed-gold-500 text-umeed-blue-900 flex items-center justify-center font-extrabold shadow">
+              <div className="w-10 h-10 rounded-full bg-amber-500 text-slate-900 flex items-center justify-center font-extrabold shadow">
                 <ShoppingBag className="w-5 h-5" />
               </div>
               <span className="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center border-2 border-slate-900 shadow">
@@ -30,7 +30,7 @@ export default function StickyBasketBar() {
 
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs uppercase font-extrabold tracking-wider text-umeed-gold-400">
+                <span className="text-xs uppercase font-extrabold tracking-wider text-amber-400">
                   Your Umeed Seva Basket
                 </span>
                 <span className="text-slate-400 text-xs hidden md:inline">• {items.length} causes selected</span>
