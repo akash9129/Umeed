@@ -26,11 +26,16 @@ export default function DonateModal() {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [pan, setPan] = useState('');
+  const [occasion, setOccasion] = useState('Birthday Celebration');
+  const [printedName, setPrintedName] = useState('');
+  const [wishes, setWishes] = useState('');
   const [deliveryDate, setDeliveryDate] = useState(() => {
     const today = new Date();
     today.setDate(today.getDate() + 1);
     return today.toISOString().split('T')[0];
   });
+  const [personPhoto, setPersonPhoto] = useState(null);
+  const [personPhotoPreview, setPersonPhotoPreview] = useState(null);
   const [paymentProofPhoto, setPaymentProofPhoto] = useState(null);
   const [paymentProofPreview, setPaymentProofPreview] = useState(null);
   const [paymentUtr, setPaymentUtr] = useState('');
@@ -83,6 +88,18 @@ export default function DonateModal() {
     setTimeout(() => setCopiedUpi(false), 2000);
   };
 
+  const handlePersonPhotoUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setPersonPhoto(file.name);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPersonPhotoPreview(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   const handlePaymentProofUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -98,7 +115,7 @@ export default function DonateModal() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!name || !phone || !amount) {
-      alert("Please provide Name, Phone and Amount");
+      alert("Please provide Donor Name, WhatsApp Mobile Number and Amount.");
       return;
     }
 
@@ -113,6 +130,9 @@ export default function DonateModal() {
           : selectedCampaign.title;
       }
 
+      const finalPrintedName = printedName.trim() || name;
+      const finalUtr = paymentUtr.trim() || `UPI-TXN-${Date.now().toString().slice(-8)}`;
+
       const res = await submitDonation({
         name,
         email: email || `${phone}@donor.umeedkikiran.org`,
@@ -121,16 +141,28 @@ export default function DonateModal() {
         amount: Number(amount),
         campaignTitle: campaignTitleText,
         campaignId: selectedCampaign ? selectedCampaign.id : null,
-        paymentMethod: paymentMethod === 'UPI' ? 'Instant UPI QR' : 'Online Payment (Razorpay)'
+        paymentMethod: paymentMethod === 'UPI' ? 'Instant UPI QR' : 'Online Payment (Razorpay)',
+        occasion,
+        printedName: finalPrintedName,
+        deliveryDate,
+        wishes,
+        personPhoto,
+        paymentUtr: finalUtr,
+        paymentProof: paymentProofPhoto
       });
 
-      // Augment receipt with work-done status and proof
+      // Augment receipt with celebration details, person photo, and payment proof
       setReceiptData({
         ...res,
+        occasion,
+        printedName: finalPrintedName,
         deliveryDate,
+        wishes,
+        personPhoto,
+        personPhotoPreview,
         paymentProofPhoto,
         paymentProofPreview,
-        paymentUtr: paymentUtr || `UPI-TXN-${Date.now().toString().slice(-8)}`,
+        paymentUtr: finalUtr,
         status: "Confirmed & Scheduled"
       });
     } catch (err) {
@@ -223,17 +255,57 @@ export default function DonateModal() {
                   <span className="font-semibold text-slate-900">{receiptData.donor_name}</span>
                 </div>
                 <div className="flex justify-between">
+                  <span className="text-slate-500">Donor WhatsApp:</span>
+                  <span className="font-semibold text-slate-900">{receiptData.donor_phone}</span>
+                </div>
+                <div className="flex justify-between">
                   <span className="text-slate-500">Amount Donated:</span>
                   <span className="font-bold text-emerald-700 text-sm">₹{receiptData.amount.toLocaleString('en-IN')}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Cause / Seva Details:</span>
+                  <span className="text-slate-500">Package / Seva:</span>
                   <span className="font-medium text-slate-900 text-right max-w-xs">{receiptData.campaign_title}</span>
                 </div>
-                {receiptData.paymentProofPhoto && (
-                  <div className="flex justify-between items-center bg-white p-1.5 rounded-lg border border-slate-200">
-                    <span className="text-slate-500">Payment Proof:</span>
-                    <span className="font-bold text-emerald-700 truncate max-w-[200px]">✓ {receiptData.paymentProofPhoto}</span>
+                <div className="flex justify-between border-t border-slate-200 pt-1.5">
+                  <span className="text-slate-500">Occasion:</span>
+                  <span className="font-bold text-rose-700">{receiptData.occasion}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Celebration Date:</span>
+                  <span className="font-bold text-slate-900">{receiptData.deliveryDate}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Person / Banner Name:</span>
+                  <span className="font-bold text-slate-900">{receiptData.printedName}</span>
+                </div>
+                {receiptData.wishes && (
+                  <div className="flex justify-between">
+                    <span className="text-slate-500">Banner Wishes:</span>
+                    <span className="font-medium text-slate-800 text-right max-w-xs">{receiptData.wishes}</span>
+                  </div>
+                )}
+                {receiptData.personPhotoPreview && (
+                  <div className="flex items-center justify-between bg-white p-2 rounded-xl border border-slate-200">
+                    <div className="flex items-center gap-2">
+                      <img src={receiptData.personPhotoPreview} alt="Person for Banner" className="w-9 h-9 rounded-lg object-cover border border-slate-200" />
+                      <div>
+                        <span className="text-[10px] font-bold uppercase text-rose-600 block">Person Photo Attached</span>
+                        <span className="text-[11px] font-semibold text-slate-800 truncate max-w-[160px] block">{receiptData.personPhoto}</span>
+                      </div>
+                    </div>
+                    <span className="text-emerald-700 font-bold text-[10px]">✓ Saved</span>
+                  </div>
+                )}
+                {receiptData.paymentProofPreview && (
+                  <div className="flex items-center justify-between bg-white p-2 rounded-xl border border-slate-200">
+                    <div className="flex items-center gap-2">
+                      <img src={receiptData.paymentProofPreview} alt="Payment Proof" className="w-9 h-9 rounded-lg object-cover border border-slate-200" />
+                      <div>
+                        <span className="text-[10px] font-bold uppercase text-emerald-700 block">Payment Screenshot</span>
+                        <span className="text-[11px] font-semibold text-slate-800 truncate max-w-[160px] block">{receiptData.paymentProofPhoto}</span>
+                      </div>
+                    </div>
+                    <span className="text-emerald-700 font-bold text-[10px]">✓ Attached</span>
                   </div>
                 )}
                 <div className="flex justify-between">
@@ -263,13 +335,13 @@ export default function DonateModal() {
                 <span>Print / Save Receipt</span>
               </button>
               <a
-                href={`https://wa.me/${SITE_CONFIG.org.whatsapp}?text=${encodeURIComponent(`Namaste Umeed Team, I have sponsored a donation on your website!\n\nReceipt No: ${receiptData.id}\nDonor Name: ${receiptData.donor_name}\nAmount: ₹${receiptData.amount}\nRef / UTR: ${receiptData.paymentUtr || 'N/A'}\n\nPlease verify and share my celebration video on this WhatsApp number.`)}`}
+                href={`https://wa.me/${SITE_CONFIG.org.whatsapp}?text=${encodeURIComponent(`Namaste Umeed Team, I have sponsored a donation on your website!\n\nReceipt No: ${receiptData.id}\nPackage: ${receiptData.campaign_title}\nAmount: ₹${receiptData.amount}\n\n--- CELEBRATION DETAILS ---\nOccasion: ${receiptData.occasion}\nDate: ${receiptData.deliveryDate}\nPerson / Banner Name: ${receiptData.printedName}${receiptData.wishes ? `\nWishes: ${receiptData.wishes}` : ''}${receiptData.personPhoto ? `\nPerson Photo: ${receiptData.personPhoto} (Attaching in chat)` : ''}\n\n--- DONOR & PAYMENT ---\nDonor Name: ${receiptData.donor_name}\nWhatsApp: ${receiptData.donor_phone}\nRef / UTR: ${receiptData.paymentUtr || 'N/A'}\n\nPlease verify and share my celebration video on this WhatsApp number.`)}`}
                 target="_blank"
                 rel="noreferrer"
                 className="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 text-white font-semibold py-3 px-4 rounded-xl text-xs hover:bg-emerald-500 transition-colors"
               >
                 <Share2 className="w-4 h-4" />
-                <span>Send to WhatsApp</span>
+                <span>Send Details on WhatsApp</span>
               </a>
             </div>
 
@@ -437,46 +509,170 @@ export default function DonateModal() {
               </div>
             )}
 
-            {/* Donor Personal Information */}
-            <div className="space-y-3">
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                Donor Details (For 80G Tax Exemption Receipt)
-              </label>
+            {/* 1. Donor Personal Information */}
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+              <div>
+                <label className="block text-xs font-black text-slate-900 uppercase tracking-wider">
+                  1. Donor Details (For 80G Receipt & Video Proof)
+                </label>
+                <p className="text-[11px] text-slate-500">Apna naam aur WhatsApp number fill karein jahan video bhejna hai.</p>
+              </div>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Full Name *"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-umeed-gold-500 text-xs text-slate-800"
-                  required
-                />
-                <input
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="WhatsApp Mobile Number *"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-umeed-gold-500 text-xs text-slate-800"
-                  required
-                />
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-700 mb-1">Donor Full Name *</label>
+                  <input
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="e.g. Rohit Sharma"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 text-xs text-slate-800"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-700 mb-1">WhatsApp Mobile Number *</label>
+                  <input
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+91 Mobile (for video proof)"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 text-xs text-slate-800"
+                    required
+                  />
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Email Address (for receipt)"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-umeed-gold-500 text-xs text-slate-800"
-                />
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-700 mb-1">Email Address (Optional)</label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="For 80G tax receipt"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 text-xs text-slate-800"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-700 mb-1">PAN Number (Optional, 80G)</label>
+                  <input
+                    type="text"
+                    value={pan}
+                    onChange={(e) => setPan(e.target.value.toUpperCase())}
+                    placeholder="e.g. ABCDE1234F"
+                    maxLength="10"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 text-xs font-mono uppercase text-slate-800"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* 2. Celebration / Person Details (Date, Occasion, Person Name & Photo) */}
+            <div className="bg-rose-50/60 border border-rose-200 rounded-2xl p-4 space-y-3">
+              <div>
+                <label className="block text-xs font-black text-rose-900 uppercase tracking-wider">
+                  2. Celebration / Person Details (Date, Name & Photo)
+                </label>
+                <p className="text-[11px] text-rose-700">Kis date ko event/birthday hai aur banner par kiska naam/photo lagana hai?</p>
+              </div>
+
+              {/* Occasion Chips */}
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  { id: 'Birthday Celebration', label: '🎂 Birthday' },
+                  { id: 'Marriage Anniversary', label: '💍 Anniversary' },
+                  { id: 'In Loving Memory', label: '🙏 In Memory' },
+                  { id: 'General Seva', label: '❤️ General Seva' }
+                ].map((occ) => (
+                  <button
+                    key={occ.id}
+                    type="button"
+                    onClick={() => setOccasion(occ.id)}
+                    className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all ${
+                      occasion === occ.id
+                        ? 'bg-rose-600 text-white shadow-xs'
+                        : 'bg-white text-slate-700 border border-rose-200 hover:bg-rose-100'
+                    }`}
+                  >
+                    {occ.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                    Event / Celebration Date *
+                  </label>
+                  <input
+                    type="date"
+                    value={deliveryDate}
+                    onChange={(e) => setDeliveryDate(e.target.value)}
+                    required
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 text-xs text-slate-800"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                    Person / Banner Name *
+                  </label>
+                  <input
+                    type="text"
+                    value={printedName}
+                    onChange={(e) => setPrintedName(e.target.value)}
+                    placeholder="e.g. Happy Birthday Aarav"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 text-xs text-slate-800"
+                  />
+                </div>
+              </div>
+
+              {/* Upload Person's Photo for Banner / Cake */}
+              <div className="bg-white border border-rose-200 rounded-xl p-3 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <span className="text-[11px] font-bold text-slate-800 block">
+                      Person's Photo for Banner / Parcel (Optional)
+                    </span>
+                    <span className="text-[10px] text-slate-500 block">
+                      Jis person ka birthday/celebration hai unki photo upload karein
+                    </span>
+                  </div>
+                  <label className="cursor-pointer bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[11px] px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 flex-shrink-0">
+                    <Upload className="w-3 h-3" />
+                    <span>{personPhoto ? 'Change Photo' : 'Upload Photo'}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handlePersonPhotoUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+
+                {personPhotoPreview && (
+                  <div className="flex items-center gap-2.5 pt-1 border-t border-slate-100">
+                    <img src={personPhotoPreview} alt="Person Preview" className="w-10 h-10 object-cover rounded-lg border border-rose-200" />
+                    <div className="text-[11px]">
+                      <span className="font-bold text-emerald-700 block">✓ Photo Ready for Banner</span>
+                      <span className="text-slate-500 truncate max-w-[200px] block">{personPhoto}</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Wishes / Message */}
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  Video Wishes / Message for Banner (Optional)
+                </label>
                 <input
                   type="text"
-                  value={pan}
-                  onChange={(e) => setPan(e.target.value.toUpperCase())}
-                  placeholder="PAN Number (optional, for 80G)"
-                  maxLength="10"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-umeed-gold-500 text-xs font-mono uppercase text-slate-800"
+                  maxLength={100}
+                  value={wishes}
+                  onChange={(e) => setWishes(e.target.value)}
+                  placeholder="e.g. God bless you! Happy Birthday from Family"
+                  className="w-full px-3.5 py-2 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 text-xs text-slate-800"
                 />
               </div>
             </div>

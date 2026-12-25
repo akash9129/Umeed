@@ -45,6 +45,7 @@ export default function Checkout() {
 
   // Form State
   const [isAnonymous, setIsAnonymous] = useState(false);
+  const [occasion, setOccasion] = useState('Birthday Celebration');
   const [printedName, setPrintedName] = useState('');
   const [deliveryDate, setDeliveryDate] = useState(() => {
     const today = new Date();
@@ -52,6 +53,7 @@ export default function Checkout() {
     return today.toISOString().split('T')[0];
   });
   const [uploadedPhoto, setUploadedPhoto] = useState(null);
+  const [uploadedPhotoPreview, setUploadedPhotoPreview] = useState(null);
   const [videoMessage, setVideoMessage] = useState('');
   
   // Platform Support Tip
@@ -105,6 +107,11 @@ export default function Checkout() {
     const file = e.target.files[0];
     if (file) {
       setUploadedPhoto(file.name);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setUploadedPhotoPreview(reader.result);
+      };
+      reader.readAsDataURL(file);
     }
   };
 
@@ -156,8 +163,11 @@ export default function Checkout() {
         amount: totalAmount,
         items: cartItems,
         donor: isAnonymous ? { fullName: 'Anonymous Donor', phone: donorDetails.phone } : donorDetails,
+        occasion: isAnonymous ? 'Anonymous Seva' : occasion,
         printedName: isAnonymous ? 'Anonymous' : printedName,
         deliveryDate,
+        uploadedPhoto,
+        uploadedPhotoPreview,
         videoMessage,
         platformFee,
         addonsTotal,
@@ -374,13 +384,41 @@ export default function Checkout() {
                   <h3 className="text-sm font-black text-slate-900">Customize Your Donation</h3>
                 </div>
                 <p className="text-xs text-slate-500">
-                  Add your details to make your donation personal and printed on ground banner.
+                  Add celebration date, whose birthday/event it is, and banner photo.
                 </p>
+
+                {/* Occasion Type */}
+                <div className="space-y-1.5">
+                  <label className="text-xs font-bold text-slate-700 block">
+                    Occasion / Celebration Type
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      { id: 'Birthday Celebration', label: '🎂 Birthday' },
+                      { id: 'Marriage Anniversary', label: '💍 Anniversary' },
+                      { id: 'In Loving Memory', label: '🙏 In Memory' },
+                      { id: 'General Seva', label: '❤️ General Seva' }
+                    ].map((occ) => (
+                      <button
+                        key={occ.id}
+                        type="button"
+                        onClick={() => setOccasion(occ.id)}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                          occasion === occ.id
+                            ? 'bg-rose-600 text-white shadow-xs'
+                            : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-rose-50'
+                        }`}
+                      >
+                        {occ.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
                 {/* Name to be printed */}
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
-                    <span>Name to be printed</span>
+                    <span>Person Name (Whose Birthday / Name on Banner)</span>
                     <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -388,15 +426,15 @@ export default function Checkout() {
                     required={!isAnonymous}
                     value={printedName}
                     onChange={(e) => setPrintedName(e.target.value)}
-                    placeholder="Enter name to be printed on banner / parcel"
-                    className="w-full text-xs p-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    placeholder="e.g. Happy Birthday Aarav / Sharma Family"
+                    className="w-full text-xs p-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500"
                   />
                 </div>
 
                 {/* Delivery Date */}
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
-                    <span>Delivery Date</span>
+                    <span>Celebration / Distribution Date</span>
                     <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -404,26 +442,35 @@ export default function Checkout() {
                     required
                     value={deliveryDate}
                     onChange={(e) => setDeliveryDate(e.target.value)}
-                    className="w-full text-xs p-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full text-xs p-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500"
                   />
                 </div>
 
                 {/* Attach picture on parcel (Optional) */}
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-slate-700">
-                    Attach picture on parcel (Optional)
+                    Upload Person's Photo for Banner / Cake (Optional)
                   </label>
                   <div className="border-2 border-dashed border-slate-200 rounded-2xl p-4 text-center space-y-2 bg-slate-50">
-                    <Upload className="w-5 h-5 text-rose-500 mx-auto" />
-                    <div>
-                      <span className="text-xs font-bold text-slate-800 block">
-                        {uploadedPhoto ? `Selected: ${uploadedPhoto}` : "Upload a photo for the banner"}
-                      </span>
-                      <span className="text-[11px] text-slate-400">JPG, PNG, HEIC up to 5MB</span>
-                    </div>
+                    {uploadedPhotoPreview ? (
+                      <div className="flex flex-col items-center gap-2">
+                        <img src={uploadedPhotoPreview} alt="Banner Photo Preview" className="w-16 h-16 object-cover rounded-xl border border-rose-200 shadow-xs" />
+                        <span className="text-xs font-bold text-emerald-700">✓ {uploadedPhoto}</span>
+                      </div>
+                    ) : (
+                      <>
+                        <Upload className="w-5 h-5 text-rose-500 mx-auto" />
+                        <div>
+                          <span className="text-xs font-bold text-slate-800 block">
+                            Upload photo of the person for banner
+                          </span>
+                          <span className="text-[11px] text-slate-400">JPG, PNG, HEIC up to 5MB</span>
+                        </div>
+                      </>
+                    )}
                     <div>
                       <label className="inline-block cursor-pointer bg-rose-50 text-rose-600 border border-rose-200 font-bold text-xs px-4 py-1.5 rounded-full hover:bg-rose-100 transition-colors">
-                        <span>Choose File</span>
+                        <span>{uploadedPhoto ? 'Change Photo' : 'Choose Photo'}</span>
                         <input
                           type="file"
                           accept="image/*"
@@ -635,11 +682,32 @@ export default function Checkout() {
               <span>Back to Cart & Customization</span>
             </button>
 
+            {/* Celebration Summary Pill on Step 2 */}
+            {!isAnonymous && (
+              <div className="bg-rose-50/70 rounded-2xl p-4 border border-rose-200 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  {uploadedPhotoPreview && (
+                    <img src={uploadedPhotoPreview} alt="Person" className="w-11 h-11 rounded-xl object-cover border border-rose-300 flex-shrink-0" />
+                  )}
+                  <div className="text-xs">
+                    <span className="font-black text-rose-700 uppercase text-[10px] block">{occasion} • {deliveryDate}</span>
+                    <span className="font-bold text-slate-900 block">Banner Name: {printedName}</span>
+                  </div>
+                </div>
+                <button type="button" onClick={() => setCurrentStep(1)} className="text-[11px] font-bold text-rose-600 underline flex-shrink-0">
+                  Edit
+                </button>
+              </div>
+            )}
+
             {/* Personal Details Card */}
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-4">
-              <h2 className="text-lg font-black text-slate-900">
-                Personal Details for 80G Tax Receipt
-              </h2>
+              <div>
+                <h2 className="text-lg font-black text-slate-900">
+                  Donor Details (Your Contact & 80G Tax Receipt)
+                </h2>
+                <p className="text-xs text-slate-500">Apna naam aur WhatsApp number fill karein jahan celebration video proof bheja jayega.</p>
+              </div>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
@@ -860,6 +928,22 @@ export default function Checkout() {
               </div>
             </div>
 
+            {/* Person Banner Photo Confirmation Box */}
+            {receiptData.uploadedPhotoPreview && (
+              <div className="bg-rose-50/60 border border-rose-200 rounded-2xl p-3.5 max-w-lg mx-auto flex items-center gap-4 text-left">
+                <img
+                  src={receiptData.uploadedPhotoPreview}
+                  alt="Person Photo for Banner"
+                  className="w-14 h-14 object-cover rounded-xl border border-rose-300 shadow-xs flex-shrink-0"
+                />
+                <div className="text-xs space-y-0.5">
+                  <span className="text-[10px] font-black uppercase text-rose-700">Person Photo for Banner ({receiptData.occasion})</span>
+                  <p className="font-bold text-slate-900 truncate max-w-xs">{receiptData.uploadedPhoto}</p>
+                  <p className="text-[11px] text-slate-600">Banner Name: {receiptData.printedName}</p>
+                </div>
+              </div>
+            )}
+
             {/* Uploaded Payment Proof Confirmation Box */}
             {receiptData.paymentProofPreview && (
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 max-w-lg mx-auto flex items-center gap-4 text-left">
@@ -879,15 +963,15 @@ export default function Checkout() {
             {/* Summary Box */}
             <div className="bg-slate-50 rounded-2xl p-5 border border-slate-200 text-left text-xs space-y-2.5 max-w-lg mx-auto">
               <div className="flex justify-between border-b border-slate-200 pb-2 font-bold">
-                <span className="text-slate-500">Trust Name:</span>
-                <span className="text-slate-900 font-bold">{SITE_CONFIG.org.name}</span>
+                <span className="text-slate-500">Donor Name:</span>
+                <span className="text-slate-900 font-bold">{receiptData.donor?.fullName || 'Anonymous Donor'}</span>
               </div>
               <div className="flex justify-between border-b border-slate-200 pb-2 font-bold">
-                <span className="text-slate-500">Trust PAN:</span>
-                <span className="text-slate-900 font-mono">{SITE_CONFIG.org.pan}</span>
+                <span className="text-slate-500">Occasion:</span>
+                <span className="text-rose-700 font-bold">{receiptData.occasion}</span>
               </div>
               <div className="flex justify-between border-b border-slate-200 pb-2 font-bold">
-                <span className="text-slate-500">Scheduled Date:</span>
+                <span className="text-slate-500">Celebration Date:</span>
                 <span className="text-slate-900">{receiptData.deliveryDate}</span>
               </div>
               <div className="flex justify-between border-b border-slate-200 pb-2 font-bold">
@@ -907,7 +991,7 @@ export default function Checkout() {
             {/* Actions: Send to WhatsApp & Print Receipt */}
             <div className="flex flex-wrap items-center justify-center gap-3 pt-4 max-w-lg mx-auto">
               <a
-                href={`https://wa.me/${SITE_CONFIG.org.whatsapp}?text=${encodeURIComponent(`Namaste Umeed Team, I have sponsored a donation on your website!\n\nReceipt No: ${receiptData.receiptNo}\nDonor Name: ${receiptData.printedName}\nAmount: ₹${receiptData.amount}\nScheduled Date: ${receiptData.deliveryDate}\nUTR: ${receiptData.paymentUtr}\n\nPlease verify and share my celebration video on this WhatsApp number.`)}`}
+                href={`https://wa.me/${SITE_CONFIG.org.whatsapp}?text=${encodeURIComponent(`Namaste Umeed Team, I have sponsored a donation on your website!\n\nReceipt No: ${receiptData.receiptNo}\nAmount: ₹${receiptData.amount}\n\n--- CELEBRATION DETAILS ---\nOccasion: ${receiptData.occasion}\nDate: ${receiptData.deliveryDate}\nPerson / Banner Name: ${receiptData.printedName}${receiptData.videoMessage ? `\nWishes: ${receiptData.videoMessage}` : ''}${receiptData.uploadedPhoto ? `\nPerson Photo: ${receiptData.uploadedPhoto} (Attaching in chat)` : ''}\n\n--- DONOR & PAYMENT ---\nDonor Name: ${receiptData.donor?.fullName || 'Anonymous'}\nWhatsApp: ${receiptData.donor?.phone || 'N/A'}\nUTR: ${receiptData.paymentUtr}\n\nPlease verify and share my celebration video on this WhatsApp number.`)}`}
                 target="_blank"
                 rel="noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs px-6 py-3.5 rounded-2xl shadow-lg shadow-emerald-600/30 transition-all active:scale-95"

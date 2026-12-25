@@ -175,6 +175,13 @@ export const DonationProvider = ({ children }) => {
       campaign_title: donationData.campaignTitle || 'General Charity & Foundation Fund',
       campaign_id: donationData.campaignId || null,
       payment_method: donationData.paymentMethod || 'UPI Instant',
+      occasion: donationData.occasion || 'General Seva',
+      printed_name: donationData.printedName || donationData.name,
+      delivery_date: donationData.deliveryDate || null,
+      video_message: donationData.wishes || '',
+      person_photo: donationData.personPhoto || null,
+      payment_utr: donationData.paymentUtr || null,
+      payment_proof: donationData.paymentProof || null,
       status: 'Completed',
       created_at: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
     };
